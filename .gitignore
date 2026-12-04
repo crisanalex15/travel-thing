@@ -1,0 +1,40 @@
+# ---------- .NET ----------
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+TestResults/
+
+# ---------- Node / web / mobile ----------
+node_modules/
+dist/
+!**/wwwroot/lib/**/dist/
+dist-ssr/
+.expo/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Secrete ----------
+# Cheile API stau în dotnet user-secrets (backend) și în .env (web/mobile), niciodată în git.
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# ---------- Editor / sistem ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---------- Claude Code ----------
+.claude/settings.local.json

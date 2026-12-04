@@ -1,33 +1,38 @@
-# TravelThing 🚗🗺️
+# Itinerar
 
-**TravelThing** este o aplicație web care îți estimează costul transportului auto între două locații din România, luând în considerare:
-- distanța parcursă
-- consumul mediu al vehiculului
-- prețurile actuale ale carburanților
+Aplicație web și mobilă pentru **planificarea călătoriilor cu mașina**, **estimarea costului** (carburant, cazare, activități) și **evidența cheltuielilor reale**. Proiect de licență.
 
-Aplicația oferă și sugestii de obiective turistice în zona de destinație.
+> Proiectul a pornit ca **Travel-Thing** (anul 2). Versiunea veche e păstrată temporar în `legacy/` și marcată în git cu tag-ul `travel-thing-v1`.
 
----
+## Structura repo-ului
 
-## 🧠 Funcționalități principale
+```
+backend/     API .NET 8, pe straturi: Api / Application / Domain / Infrastructure   (în lucru)
+web/         aplicația web: React + TypeScript                                        (în lucru)
+mobile/      aplicația Android: React Native (Expo)                                   (planificat)
+docs/        planul proiectului și documente pentru licență
+openspec/    specificațiile funcționalităților (OpenSpec)
+legacy/      codul vechi Travel-Thing, ca referință până e înlocuit
+```
 
-- Introducerea locației de plecare și destinației
-- Estimarea rutei cu distanță și durată (folosind OpenRouteService API)
-- Calcularea costului călătoriei în funcție de:
-  - consum mediu (litri/100km)
-  - tipul carburantului
-  - prețuri actualizate prin web scraping
-- Suport pentru vehicule electrice (stații de încărcare din OpenChargeMap)
-- Afișarea de obiective turistice în zona destinației
-- Interfață prietenoasă și responsive
+## Documentație
 
----
+- [docs/ITINERAR.md](docs/ITINERAR.md): viziune, decizii, arhitectură, logica de planificare, etape
+- [docs/propunere-licenta.txt](docs/propunere-licenta.txt): propunerea pentru coordonator
 
-## 🛠️ Stack tehnologic
+## Rularea versiunii vechi (legacy)
 
-- **Frontend**: React (Vite), TailwindCSS, Fetch API
-- **Backend**: ASP.NET Core Web API, Entity Framework Core, SQLite (dev) / SQL Server (prod)
-- **Third-party APIs**:
-  - [OpenRouteService](https://openrouteservice.org/)
-  - [OpenChargeMap](https://openchargemap.org/)
-  - Web scraping prețuri carburanți (Petrom, OMV, MOL etc.)
+Cheile API **nu** sunt în cod. Se setează local cu `dotnet user-secrets`:
+
+```
+cd legacy/backend/TravelThingBackend
+dotnet user-secrets set "OpenRouteService:ApiKey" "<cheia ta>"
+dotnet user-secrets set "OpenTripMap:ApiKey" "<cheia ta>"
+dotnet run
+```
+
+```
+cd legacy/web
+npm install
+npm run dev
+```

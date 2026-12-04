@@ -1,0 +1,57 @@
+PROPUNERE LUCRARE DE LICENȚĂ
+
+Titlu propus: Itinerar – platformă web și mobilă pentru planificarea călătoriilor rutiere și evidența costurilor
+Student: [nume, prenume, grupa]
+Coordonator: [nume profesor]
+
+
+1. Descrierea temei
+
+Itinerar este o aplicație care ajută utilizatorul să planifice o călătorie cu mașina, să estimeze costul total al acesteia și să țină evidența cheltuielilor reale.
+
+Utilizatorul își planifică traseul pe site. Aplicația îi propune de-a lungul rutei benzinării (cu prețul actual al carburantului), locuri de cazare, restaurante și obiective turistice. Pe baza alegerilor făcute, calculează un buget estimat (carburant, cazare, activități), total și pe persoană.
+
+Cu același cont, utilizatorul folosește o aplicație Android pe durata călătoriei. Aplicația îi urmărește poziția pe traseu, îi permite să pornească navigația cu opririle alese și să înregistreze cheltuielile reale pe loc. După călătorie, poate compara bugetul estimat cu cel real și poate consulta istoricul călătoriilor și al cheltuielilor. Călătoriile pot fi partajate cu alți utilizatori.
+
+Proiectul pornește de la un prototip pe care l-am realizat în anul al II-lea (calculul rutei și al costului carburantului pe baza prețurilor din România). Acesta va fi reproiectat și extins semnificativ.
+
+
+2. Obiective
+
+- Planificarea unei călătorii rutiere, cu opriri alese de utilizator de-a lungul traseului.
+- Estimarea automată a costului călătoriei, folosind prețuri reale ale carburantului, colectate și actualizate periodic.
+- Evidența cheltuielilor reale și compararea lor cu bugetul estimat; istoric și statistici.
+- Aplicație mobilă (Android) pentru folosirea pe durata călătoriei: localizare GPS, navigație, înregistrarea cheltuielilor, funcționare și fără conexiune la internet.
+- Conturi de utilizator, securizarea datelor și partajarea călătoriilor cu alți utilizatori.
+
+
+3. Tehnologii propuse
+
+- Backend: ASP.NET Core 8 (API REST), Entity Framework Core, PostgreSQL, autentificare cu JWT.
+- Aplicație web: React cu TypeScript.
+- Aplicație mobilă: React Native (Expo) pentru Android.
+- Servicii externe: Google Maps Platform (hărți, rute, căutarea locurilor de-a lungul traseului); prețuri la carburant colectate automat din surse publice.
+
+
+4. Contribuții personale
+
+- Proiectarea arhitecturii pe straturi a sistemului și a modelului de date.
+- Algoritmul de estimare a costului călătoriei (carburant în funcție de vehicul, traseu și prețuri locale, plus cazare și activități), cu împărțire pe persoane.
+- Colectarea și actualizarea automată a prețurilor la carburant.
+- Sincronizarea datelor între aplicația web și cea mobilă, inclusiv funcționarea fără conexiune la internet.
+- Modulul de evidență a cheltuielilor (estimat față de real, statistici) și modulul de partajare.
+- Securitatea aplicației: autentificare, autorizare la nivel de resursă, protejarea datelor personale.
+
+
+5. Etape de realizare
+
+1. Analiza cerințelor și proiectarea arhitecturii și a bazei de date.
+2. Implementarea backend-ului (API, conturi, bază de date, colectarea prețurilor).
+3. Integrarea serviciilor de hărți și a căutării de locuri pe traseu.
+4. Implementarea aplicației web (planificare, buget, istoric, cheltuieli).
+5. Implementarea aplicației Android.
+6. Funcționalitatea de partajare a călătoriilor.
+7. Testare, documentare și redactarea lucrării.
+
+
+Vă rog să-mi spuneți dacă tema vi se pare potrivită sau dacă ar trebui ajustat ceva (de exemplu, accentul pe o anumită componentă).

@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Language: Romanian
+  All artifacts must be written in Romanian.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: Itinerar (bachelor's thesis). Road-trip planner with cost estimation and expense history.
+  See docs/ITINERAR.md for the vision, decisions, target architecture and roadmap.
+  Stack (target): ASP.NET Core 8 REST API (layered: Api / Application / Domain / Infrastructure),
+  EF Core + PostgreSQL, JWT auth; web in React + TypeScript (Vite); Android in React Native (Expo);
+  Google Maps Platform (Maps, Routes, Places API New); fuel prices scraped from peco-online.ro by a background job.
+  Secrets never go in source code.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
