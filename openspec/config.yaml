@@ -7,7 +7,7 @@ context: |
 
   Project: Itinerar (bachelor's thesis). Road-trip planner with cost estimation and expense history.
   See docs/ITINERAR.md for the vision, decisions, target architecture and roadmap.
-  Stack (target): ASP.NET Core 8 REST API (layered: Api / Application / Domain / Infrastructure),
+  Stack (target): ASP.NET Core 10 (.NET 10 LTS) REST API (layered: Api / Application / Domain / Infrastructure),
   EF Core + PostgreSQL, JWT auth; web in React + TypeScript (Vite); Android in React Native (Expo);
   Google Maps Platform (Maps, Routes, Places API New); fuel prices scraped from peco-online.ro by a background job.
   Secrets never go in source code.

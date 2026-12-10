@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- Secretele locale (conexiunea DB, cheia JWT) stau în dotnet user-secrets, nu în appsettings. -->
+    <UserSecretsId>2b15c0ba-7222-4705-8ec6-285ec1332483</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <!-- Doar pentru dotnet ef (migrări), nu ajunge în aplicația publicată. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Itinerar.Application\Itinerar.Application.csproj" />
+    <ProjectReference Include="..\Itinerar.Infrastructure\Itinerar.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Testele de integrare pornesc API-ul prin WebApplicationFactory<Program>. -->
+    <InternalsVisibleTo Include="Itinerar.IntegrationTests" />
+  </ItemGroup>
+
+</Project>
