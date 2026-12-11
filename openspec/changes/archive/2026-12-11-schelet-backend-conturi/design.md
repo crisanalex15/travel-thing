@@ -118,6 +118,11 @@ Toate erorile se întorc ca `ProblemDetails` (RFC 9457). Erorile de validare se 
 ### 12. Resetarea parolei confirmă emailul
 Dacă cineva a primit linkul de resetare pe email și l-a folosit, adresa e dovedit a lui. De aceea un cont neconfirmat devine confirmat după resetare (vezi specificația). Asta evită situația în care cineva își resetează parola și apoi tot nu se poate loga.
 
+### 13. Decizii luate la implementare
+- **PostgreSQL pe portul 5433.** Containerul din `docker-compose.yml` publică portul 5433, nu 5432, pentru că pe calculatorul de dezvoltare un PostgreSQL instalat direct în Windows ocupă deja 5432. Connection string-ul din user-secrets folosește 5433.
+- **Concurență pe `xmin` la rotire.** Rândul de refresh token are control de concurență pe coloana de sistem `xmin` din PostgreSQL. Dacă două cereri rotesc același token simultan, a doua primește conflict și e tratată ca refolosire (decizia 5), în loc să creeze încă un token valid în sesiune.
+- **429 la cont blocat.** Login-ul pe un cont blocat răspunde `429 Too Many Requests` cu antetul `Retry-After`. Compromis acceptat: răspunsul arată că emailul are cont, dar omul află de ce nu poate intra și cât să aștepte. Celelalte rute de cont rămân fără enumerare (decizia 7). Ca să nu se vadă nici din timpul de răspuns dacă emailul există, login-ul pe un email inexistent calculează totuși un hash de parolă.
+
 ## Risks / Trade-offs
 
 - **[Cheia JWT compromisă]** Oricine ar putea emite token-uri. → Cheia stă doar în secrete, are cel puțin 256 de biți, iar token-urile de acces trăiesc doar 15 minute. Rotirea cheii invalidează doar token-urile de acces, nu sesiunile.
