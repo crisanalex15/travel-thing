@@ -14,7 +14,7 @@ tests/
   Itinerar.ArchitectureTests  regulile de dependență dintre straturi
 ```
 
-Deciziile de design sunt în `openspec/changes/schelet-backend-conturi/design.md` (după arhivare, în `openspec/specs/`).
+Cerințele pentru conturi sunt în `openspec/specs/conturi/spec.md`, iar deciziile de design în `openspec/changes/archive/2026-12-11-schelet-backend-conturi/design.md`.
 
 ## Diagrame
 
