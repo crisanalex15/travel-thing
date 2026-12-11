@@ -17,6 +17,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\Shared\**\*.cs" Link="Shared\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Itinerar.Application\Itinerar.Application.csproj" />
     <ProjectReference Include="..\..\src\Itinerar.Infrastructure\Itinerar.Infrastructure.csproj" />
   </ItemGroup>

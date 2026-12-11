@@ -1,3 +1,5 @@
+using Itinerar.Application.Abstractions.Google;
+
 namespace Itinerar.Application.Abstractions.Accounts;
 
 /// <summary>
@@ -34,6 +36,13 @@ public interface IAccountStore
     /// confirmat: linkul a ajuns pe email, deci adresa e dovedit a utilizatorului (design.md, decizia 12).
     /// </summary>
     Task<PasswordResetResult> ResetPasswordAsync(Guid userId, string token, string newPassword, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Contul pentru o identitate Google deja verificată (change-ul login-google, design.md, deciziile 3–4):
+    /// contul legat de <see cref="GoogleIdentity.Subject"/>, altfel contul cu același email (pe care îl leagă),
+    /// altfel un cont nou, confirmat și fără parolă. Nu ține cont de blocarea după parole greșite.
+    /// </summary>
+    Task<Account> SignInWithGoogleAsync(GoogleIdentity identity, CancellationToken cancellationToken);
 }
 
 public abstract record PasswordResetResult

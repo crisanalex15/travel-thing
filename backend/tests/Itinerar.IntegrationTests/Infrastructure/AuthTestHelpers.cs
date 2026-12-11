@@ -21,6 +21,9 @@ public static class AuthTestHelpers
         this HttpClient client, string email, string clientType, string password = ValidPassword) =>
         client.PostAsJsonAsync("/auth/login", new { email, password, clientType });
 
+    public static Task<HttpResponseMessage> GoogleLoginAsync(this HttpClient client, string idToken, string clientType) =>
+        client.PostAsJsonAsync("/auth/google", new { idToken, clientType });
+
     /// <summary>Client prin HTTPS, ca cookie-ul Secure de refresh să fie păstrat și retrimis.</summary>
     public static HttpClient CreateHttpsClient<TEntryPoint>(this WebApplicationFactory<TEntryPoint> factory)
         where TEntryPoint : class =>

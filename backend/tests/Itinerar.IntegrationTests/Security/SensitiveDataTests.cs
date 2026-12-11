@@ -65,6 +65,19 @@ public class SensitiveDataTests(ItinerarApiFactory factory)
         await client.PostAsJsonAsync("/auth/login", new { email, password = "parola-gresita-pentru-log", clientType = "web" });
         secrets.Add("parola-gresita-pentru-log");
 
+        // Login cu Google (change-ul login-google): ID token-ul, valid sau respins, nu apare în loguri.
+        var googleSub = Guid.NewGuid().ToString("N");
+        var googleToken = factory.GoogleTokens.Create(googleSub, $"g{googleSub}@gmail.com", DateTimeOffset.UtcNow);
+        var rejectedGoogleToken = factory.GoogleTokens.Create(
+            googleSub, $"g{googleSub}@gmail.com", DateTimeOffset.UtcNow, audience: "alta.apps.googleusercontent.com");
+        var google = await mobileClient.GoogleLoginAsync(googleToken, "mobile");
+        var googleBody = await google.Content.ReadFromJsonAsync<JsonElement>();
+        secrets.Add(googleToken);
+        secrets.Add(rejectedGoogleToken);
+        secrets.Add(googleBody.GetProperty("accessToken").GetString()!);
+        secrets.Add(googleBody.GetProperty("refreshToken").GetString()!);
+        await mobileClient.GoogleLoginAsync(rejectedGoogleToken, "mobile");
+
         // Și hash-urile salvate în baza de date.
         secrets.AddRange(secrets.Where(s => s.Length >= 40 && !s.Contains('.', StringComparison.Ordinal))
             .Select(RefreshTokenSecret.Hash).ToList());
