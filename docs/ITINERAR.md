@@ -79,6 +79,8 @@ Codul vechi se află acum în `legacy/` (`legacy/backend`, `legacy/web`) și e m
 | 10 | Zile de condus | Setare „cât vrei să conduci pe zi” (implicit ~4–5 h). Călătoria se poate împărți în **oricâte zile**, cu cazare între ele |
 | 11 | Recomandări | Pe baza **suprapunerii traseelor** (vezi secțiunea 5.1), inclusiv trasee parțiale, afișate cu procent |
 | 12 | Date demo | Generator de **utilizatori și călătorii demo** pe trasee reale, pentru recomandări și susținere |
+| 13 | Rovinietă | Intră în bugetul estimat. Formularul întreabă „Ai rovinietă valabilă pe toată durata călătoriei?”: da înseamnă cost 0, nu înseamnă cea mai ieftină variantă care acoperă zilele călătoriei. Prețurile stau într-un tabel actualizat de mână (sursa: erovinieta.ro). Costul se împarte la persoane, ca și carburantul. Fără taxe de pod deocamdată (decizie din 11 decembrie 2026) |
+| 14 | Fără cont | Oricine poate planifica un traseu și vedea costul fără cont; planul ține doar în browser. Salvarea, istoricul și restul cer cont, iar la „Salvează” planul trece în contul nou. Calculul e un endpoint care nu salvează nimic, cu limită de cereri pe IP, pentru că apelurile Google se plătesc. **Deocamdată doar organizatorul modifică o călătorie**: invitații, membrii și partea de grup se discută mai târziu, după ce vedem cât am construit (decizie din 11 decembrie 2026) |
 
 Rămân în afara Google:
 - **prețurile la carburant**, tot de pe peco-online;
@@ -168,7 +170,8 @@ Rămân în afara Google:
       - zone turistice la destinatie
                       |
                       v
-  [6] Buget estimat: carburant + cazare + activitati, total si / persoana
+  [6] Buget estimat: carburant + rovinieta + cazare + activitati,
+      total si / persoana
       carburant = km totali x consum / 100 x pret mediu de azi
 ```
 
@@ -225,7 +228,8 @@ Aceasta e principala **contribuție algoritmică proprie** a lucrării.
 - [ ] Cost carburant: distanța totală × consum mediu × prețul mediu de azi; „Nu știu” → consum orientativ după tipul mașinii
 - [ ] Zone turistice pe lângă traseu și la destinație
 - [ ] Adăugare / ordonare / ștergere opriri
-- [ ] **Buget estimat**: carburant + cazare + activități, total și pe persoană
+- [ ] **Buget estimat**: carburant + rovinietă + cazare + activități, total și pe persoană
+- [ ] Planificare fără cont (doar calcul, plan ținut în browser), cu limită de cereri pe IP
 - [ ] Salvarea călătoriei în cont
 
 ### Web: istoric și cheltuieli
@@ -247,7 +251,7 @@ Aceasta e principala **contribuție algoritmică proprie** a lucrării.
 
 ### Social
 - [ ] Vizibilitate călătorie: privată / doar cu link / publică
-- [ ] Membri: organizator + participanți; fiecare adaugă cheltuieli, cu calculul „cine cui datorează”
+- [ ] Membri: organizator + participanți; fiecare adaugă cheltuieli, cu calculul „cine cui datorează” (amânat: deocamdată doar organizatorul modifică, vezi decizia 14)
 - [ ] Stele / note pentru călătoriile publice
 - [ ] Pagină „Explorează” cu călătorii publice
 - [ ] Generator de date demo (utilizatori și călătorii pe trasee reale)
@@ -318,9 +322,11 @@ Pașii, în detaliu:
 ## 8. Întrebări deschise
 - [x] Termenul de predare: începutul verii 2027
 - [x] Model social: ambele (membri + vizibilitate)
-- [ ] Tema e aprobată? Are coordonatoarea cerințe speciale?
+- [x] Tema e aprobată
 - [x] **Rezervorul:** nu mai e nevoie de el. Costul carburantului se calculează pe distanța totală (secțiunea 5)
 - [ ] Mașinile electrice: scoase din licență? (propunere)
 - [ ] Praguri: suprapunere minimă (25%?), lățimea fâșiei (2–3 km?)
-- [ ] Repo-ul e public pe GitHub. **Cheile OpenRouteService și OpenTripMap trebuie regenerate** pe site-urile lor (cele vechi au fost expuse)
-- [ ] Cont Google Cloud cu facturare: cine îl creează și pe ce card
+- [x] Cheile OpenRouteService și OpenTripMap expuse în repo-ul public au fost regenerate
+- [x] Cont Google Cloud cu facturare: proiect creat, cheie de server în user-secrets (`GoogleMaps:ServerApiKey`), cheie de web restricționată pe site
+- [ ] Bugetul: intră și mâncarea, parcarea? (de discutat)
+- [ ] Partea de grup: invitați, membri, linkuri de invitație (de discutat după ce avem planificarea)
