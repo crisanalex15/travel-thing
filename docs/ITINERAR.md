@@ -67,7 +67,7 @@ Codul vechi se află acum în `legacy/` (`legacy/backend`, `legacy/web`) și e m
 
 | # | Subiect | Decizie |
 |---|---|---|
-| 1 | Backend | Rămâne **.NET 8**, refăcut ca **API REST pe straturi** (Api / Application / Domain / Infrastructure). Fără pagini Razor |
+| 1 | Backend | Trece pe **.NET 10** (LTS până în noiembrie 2028), refăcut ca **API REST pe straturi** (Api / Application / Domain / Infrastructure), fără pagini Razor. .NET 8 și .NET 9 au ieșit din suport pe 10 noiembrie 2026 (decizie din 4 decembrie 2026) |
 | 2 | Frontend web | Rămâne **React**, trecut pe **TypeScript**, cu rutare pe pagini, bibliotecă de componente și gestionarea cererilor către API |
 | 3 | Hărți și locuri | **Google Maps Platform**: Places API (New) pentru atracții, hoteluri, restaurante, pârtii și benzinării, inclusiv **căutare de-a lungul traseului**. Harta devine și ea Google, pentru că termenii Google nu permit date Google pe hartă OpenStreetMap |
 | 4 | Conturi și date | Același cont pe web și mobil (**token-uri JWT**, opțional login cu Google). Baza de date trece pe **PostgreSQL** |
@@ -75,10 +75,12 @@ Codul vechi se află acum în `legacy/` (`legacy/backend`, `legacy/web`) și e m
 | 6 | Android | **React Native (Expo)**. Aplicația e un însoțitor de călătorie, iar navigația pas cu pas se face în **Google Maps / Waze** |
 | 7 | Social | **Ambele:** o călătorie are **membri** (organizator + participanți, cheltuieli comune, „cine cui datorează”) și, separat, o **vizibilitate** (privată / link / publică). Călătoriile publice pot primi stele și alimentează recomandările |
 | 8 | Termen | Predare la **începutul verii 2027** (~6 luni de la decembrie 2026) |
-| 9 | Vehicul | Utilizatorul dă **doar consumul** (L/100 km) și tipul de carburant. Rezervorul / autonomia: **în discuție** (vezi secțiunea 8) |
+| 9 | Vehicul | Utilizatorul dă **doar consumul mediu** (L/100 km) și tipul de carburant. **Nu cerem rezervorul**: costul carburantului se calculează pe distanța totală a traseului (vezi secțiunea 5), iar omul alimentează unde și cât vrea |
 | 10 | Zile de condus | Setare „cât vrei să conduci pe zi” (implicit ~4–5 h). Călătoria se poate împărți în **oricâte zile**, cu cazare între ele |
 | 11 | Recomandări | Pe baza **suprapunerii traseelor** (vezi secțiunea 5.1), inclusiv trasee parțiale, afișate cu procent |
 | 12 | Date demo | Generator de **utilizatori și călătorii demo** pe trasee reale, pentru recomandări și susținere |
+| 13 | Rovinietă | Intră în bugetul estimat. Formularul întreabă „Ai rovinietă valabilă pe toată durata călătoriei?”: da înseamnă cost 0, nu înseamnă cea mai ieftină variantă care acoperă zilele călătoriei. Prețurile stau într-un tabel actualizat de mână (sursa: erovinieta.ro). Costul se împarte la persoane, ca și carburantul. Fără taxe de pod deocamdată (decizie din 11 decembrie 2026) |
+| 14 | Fără cont | Oricine poate planifica un traseu și vedea costul fără cont; planul ține doar în browser. Salvarea, istoricul și restul cer cont, iar la „Salvează” planul trece în contul nou. Calculul e un endpoint care nu salvează nimic, cu limită de cereri pe IP, pentru că apelurile Google se plătesc. **Deocamdată doar organizatorul modifică o călătorie**: invitații, membrii și partea de grup se discută mai târziu, după ce vedem cât am construit (decizie din 11 decembrie 2026) |
 
 Rămân în afara Google:
 - **prețurile la carburant**, tot de pe peco-online;
@@ -96,7 +98,7 @@ Rămân în afara Google:
                        └──────────┬────────────┘
                                   ▼
                     ┌───────────────────────────┐
-                    │   Itinerar.Api (.NET 8)   │
+                    │  Itinerar.Api (.NET 10)   │
                     │  controllere, auth, docs  │
                     ├───────────────────────────┤
                     │   Itinerar.Application    │
@@ -136,10 +138,13 @@ Rămân în afara Google:
 ## 5. Logica de planificare (stabilită pe 4 decembrie 2026)
 
 ```
-  [1] De unde -> Unde  (+ data, masina, cate persoane)
+  [1] Punct de plecare -> opriri (in ordine) -> Punct de sosire
+      (sosirea = plecarea implicit, se poate schimba)
+      (+ data, masina, cate persoane)
                  |
                  v
-  [2] Calcul ruta  (ex. Arad -> Constanta: ~ 700 km, ~ 9-10 h)
+  [2] Calcul ruta prin toate punctele, in ordine
+      (ex. Arad -> Constanta: ~ 700 km, ~ 9-10 h)
                  |
                  v
   [3] INSPIRATIE: "Altii au mers pe aici"  (vezi 5.1)
@@ -159,22 +164,35 @@ Rămân în afara Google:
          |                |   |
          v                v   v
   [5] PENTRU ORICE CALATORIE (pe fiecare zi, daca e impartita):
-      - benzinarii unde trebuie alimentat (dupa autonomie),
-        recomandata cea mai ieftina (preturi peco)
+      - cele mai ieftine benzinarii de pe traseu (informativ,
+        preturi peco); omul alimenteaza unde si cat vrea
       - zone turistice pe o fasie larga pe langa traseu
       - zone turistice la destinatie
                       |
                       v
-  [6] Buget estimat: carburant + cazare + activitati, total si / persoana
+  [6] Buget estimat: carburant + rovinieta + cazare + activitati,
+      total si / persoana
+      carburant = km totali x consum / 100 x pret mediu de azi
 ```
 
 **Împărțirea pe zile:**
 - Exemplu, Arad → Constanța (~9–10 h): la 5 h/zi ies 2 zile (o cazare, de exemplu Sibiu); la 4 h/zi ies 3 zile (două cazări).
 - Punctul de înnoptare e orașul cu cazări cel mai apropiat de momentul în care se termină orele de condus ale zilei. Au prioritate orașele unde alți utilizatori au dormit și au dat note bune.
-- Alimentarea ține cont de împărțire: ce rămâne în rezervor trece în ziua următoare.
+
+**Traseul (stabilit pe 10 decembrie 2026):**
+- Utilizatorul alege la început **punctul de plecare** și **punctul de sosire**. Sosirea e implicit aceeași cu plecarea (călătorie cu întoarcere acasă), dar se poate schimba.
+- Între ele pune opririle, în ordine. Drumul înapoi poate fi altul decât dus: Arad → Deva → Craiova → București → Brașov → Arieșeni → Arad.
+- Ruta se calculează o singură dată, prin toate punctele, în ordine. **Nu dublăm** distanța de dus: ar fi greșit când întoarcerea trece pe altundeva.
+
+**Costul carburantului (stabilit pe 10 decembrie 2026):**
+- Strict pentru România. Formula: **distanța totală × consumul mediu / 100 × prețul mediu de azi** al carburantului.
+- Exemplu: 2.500 km × 7 L/100 km = 175 L; la 7,50 lei/L ies ~1.310 lei (~330 lei de persoană la 4 persoane).
+- Nu mai planificăm unde se alimentează: fără rezervor, fără autonomie, fără prag de 20%. Costul total nu depinde de unde alimentezi.
+- Alimentările reale se trec la cheltuieli, iar la final se vede estimat vs. cheltuit.
+- Cine nu-și știe consumul apasă „Nu știu” și primește o valoare orientativă după tipul mașinii (mică, compactă, SUV), marcată ca estimare.
 
 **Benzinării și zone turistice:**
-- Benzinăriile se caută în zona unde rezervorul ajunge la ~20% (propunere, de confirmat).
+- Benzinăriile apar ca listă informativă: cele mai ieftine de pe traseu, cu prețul de azi. Nu sunt un plan de alimentare.
 - Zonele turistice de pe traseu se caută cu o toleranță de ocol (de exemplu maxim 20–30 de minute în plus).
 - Zonele de la destinație sunt o căutare separată, în jurul destinației.
 
@@ -202,14 +220,16 @@ Aceasta e principala **contribuție algoritmică proprie** a lucrării.
 
 ### Web: planificare
 - [ ] Cont: înregistrare, login, profil, vehiculele mele (consum + tip carburant)
-- [ ] Planificare călătorie: start, destinație, vehicul, dus-întors, număr de persoane
+- [ ] Planificare călătorie: punct de plecare, opriri în ordine, punct de sosire (implicit = plecarea), vehicul, număr de persoane
 - [ ] Hartă Google cu traseul
 - [ ] Recomandări „Alții au mers pe aici” (suprapunere trasee, secțiunea 5.1)
 - [ ] Împărțire pe zile după „cât vrei să conduci pe zi”, cu cazări la punctele de înnoptare
-- [ ] Benzinării unde trebuie alimentat, cu cea mai ieftină recomandată
+- [ ] Cele mai ieftine benzinării de pe traseu (informativ, nu plan de alimentare)
+- [ ] Cost carburant: distanța totală × consum mediu × prețul mediu de azi; „Nu știu” → consum orientativ după tipul mașinii
 - [ ] Zone turistice pe lângă traseu și la destinație
 - [ ] Adăugare / ordonare / ștergere opriri
-- [ ] **Buget estimat**: carburant + cazare + activități, total și pe persoană
+- [ ] **Buget estimat**: carburant + rovinietă + cazare + activități, total și pe persoană
+- [ ] Planificare fără cont (doar calcul, plan ținut în browser), cu limită de cereri pe IP
 - [ ] Salvarea călătoriei în cont
 
 ### Web: istoric și cheltuieli
@@ -231,7 +251,7 @@ Aceasta e principala **contribuție algoritmică proprie** a lucrării.
 
 ### Social
 - [ ] Vizibilitate călătorie: privată / doar cu link / publică
-- [ ] Membri: organizator + participanți; fiecare adaugă cheltuieli, cu calculul „cine cui datorează”
+- [ ] Membri: organizator + participanți; fiecare adaugă cheltuieli, cu calculul „cine cui datorează” (amânat: deocamdată doar organizatorul modifică, vezi decizia 14)
 - [ ] Stele / note pentru călătoriile publice
 - [ ] Pagină „Explorează” cu călătorii publice
 - [ ] Generator de date demo (utilizatori și călătorii pe trasee reale)
@@ -241,7 +261,7 @@ Aceasta e principala **contribuție algoritmică proprie** a lucrării.
 ### Extra (dacă e timp)
 - [ ] Citirea automată a sumei de pe bon (OCR)
 - [ ] Grafice cu evoluția prețurilor la carburant
-- [ ] Sugestia celui mai bun loc de alimentare pe traseu (preț + autonomie)
+- [ ] Consumul real calculat din alimentările trecute (litri + km), propus pentru călătoria următoare
 - [ ] Ordinea optimă a opririlor
 - [ ] Catalog de modele de mașini (marcă / model / an → consum)
 - [ ] Mașini electrice (stații de încărcare, preț pe kWh). Propunere: scoase din licență, trecute la „dezvoltări viitoare”
@@ -302,9 +322,11 @@ Pașii, în detaliu:
 ## 8. Întrebări deschise
 - [x] Termenul de predare: începutul verii 2027
 - [x] Model social: ambele (membri + vizibilitate)
-- [ ] Tema e aprobată? Are coordonatoarea cerințe speciale?
-- [ ] **Rezervorul:** cum aflăm autonomia fără să cerem capacitatea rezervorului? (în discuție)
+- [x] Tema e aprobată
+- [x] **Rezervorul:** nu mai e nevoie de el. Costul carburantului se calculează pe distanța totală (secțiunea 5)
 - [ ] Mașinile electrice: scoase din licență? (propunere)
-- [ ] Praguri: suprapunere minimă (25%?), lățimea fâșiei (2–3 km?), alimentare la ~20%?
-- [ ] Repo-ul e public pe GitHub. **Cheile OpenRouteService și OpenTripMap trebuie regenerate** pe site-urile lor (cele vechi au fost expuse)
-- [ ] Cont Google Cloud cu facturare: cine îl creează și pe ce card
+- [ ] Praguri: suprapunere minimă (25%?), lățimea fâșiei (2–3 km?)
+- [x] Cheile OpenRouteService și OpenTripMap expuse în repo-ul public au fost regenerate
+- [x] Cont Google Cloud cu facturare: proiect creat, cheie de server în user-secrets (`GoogleMaps:ServerApiKey`), cheie de web restricționată pe site
+- [ ] Bugetul: intră și mâncarea, parcarea? (de discutat)
+- [ ] Partea de grup: invitați, membri, linkuri de invitație (de discutat după ce avem planificarea)

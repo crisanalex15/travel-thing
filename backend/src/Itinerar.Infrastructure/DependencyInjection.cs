@@ -1,0 +1,64 @@
+using Itinerar.Application.Abstractions.Accounts;
+using Itinerar.Application.Abstractions.Email;
+using Itinerar.Application.Abstractions.Sessions;
+using Itinerar.Infrastructure.Auth;
+using Itinerar.Infrastructure.Email;
+using Itinerar.Infrastructure.Identity;
+using Itinerar.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
+
+namespace Itinerar.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        // Singura setare citită direct: decide dacă se înregistrează un serviciu, nu doar cum se comportă.
+        if (configuration.GetValue<bool>("Database:MigrateOnStartup"))
+        {
+            services.AddHostedService<DatabaseMigrator>();
+        }
+
+        // Toate opțiunile se leagă leneș (din IConfiguration-ul din DI) și se validează la pornire,
+        // ca API-ul să nu pornească pe jumătate configurat.
+        services.AddOptions<DatabaseOptions>()
+            .Configure<IConfiguration>((options, configuration) =>
+                options.ConnectionString = configuration.GetConnectionString(DatabaseOptions.ConnectionStringName) ?? string.Empty)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddOptions<JwtOptions>()
+            .BindConfiguration(JwtOptions.SectionName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddOptions<SmtpOptions>()
+            .BindConfiguration(SmtpOptions.SectionName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.AddDbContext<ItinerarDbContext>((sp, options) =>
+            options.UseNpgsql(sp.GetRequiredService<IOptions<DatabaseOptions>>().Value.ConnectionString));
+
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddItinerarIdentity();
+        services.AddScoped<IAccountStore, IdentityAccountStore>();
+        services.AddScoped<IRefreshTokenStore, EfRefreshTokenStore>();
+        services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
+        services.AddJwtAuthentication();
+
+        services.AddSingleton<EmailQueue>();
+        services.AddSingleton<IEmailSender, QueuedEmailSender>();
+        services.AddSingleton<IEmailTransport, MailKitEmailTransport>();
+        services.AddHostedService<EmailDispatcher>();
+
+        services.AddHealthChecks()
+            .AddCheck<PostgresHealthCheck>("postgres");
+
+        return services;
+    }
+}

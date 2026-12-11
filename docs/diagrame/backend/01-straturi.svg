@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" viewBox="0 0 960 580" role="img" aria-label="Straturile backend-ului: clienții web și Android apelează Itinerar.Api, care apelează Application; Application folosește Domain; Infrastructure implementează interfețele din Application și vorbește cu PostgreSQL și SMTP.">
+<rect width="960" height="580" fill="#ffffff"/>
+<defs>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#121212"/></marker>
+</defs>
+<g font-size="13">
+<rect x="40" y="16" width="230" height="56" rx="4" fill="none" stroke="#121212"/>
+<text x="155" y="49" text-anchor="middle" font-weight="600">Web · React</text>
+<rect x="310" y="16" width="230" height="56" rx="4" fill="none" stroke="#121212"/>
+<text x="425" y="49" text-anchor="middle" font-weight="600">Android · Expo</text>
+<line x1="155" y1="72" x2="155" y2="118" stroke="#121212" marker-end="url(#a1)"/>
+<line x1="425" y1="72" x2="425" y2="118" stroke="#121212" marker-end="url(#a1)"/>
+<text x="560" y="94" fill="#4d5459">HTTPS · JSON · Bearer JWT</text>
+
+<rect x="40" y="120" width="500" height="84" rx="4" fill="#e3120b"/>
+<text x="60" y="152" fill="#fff" font-weight="600" font-size="16">Itinerar.Api</text>
+<text x="60" y="180" fill="#fff">AuthController · cookie itinerar_rt · ProblemDetails · /health</text>
+
+<line x1="290" y1="204" x2="290" y2="248" stroke="#121212" marker-end="url(#a1)"/>
+<text x="302" y="232" fill="#4d5459">apelează serviciile</text>
+
+<rect x="40" y="250" width="500" height="100" rx="4" fill="#e3ecf0" stroke="#121212"/>
+<text x="60" y="280" font-weight="600" font-size="16">Itinerar.Application</text>
+<text x="60" y="306">AccountService · SessionService</text>
+<text x="60" y="330" fill="#4d5459">interfețe: IAccountStore · IRefreshTokenStore · IEmailSender</text>
+
+<line x1="290" y1="350" x2="290" y2="394" stroke="#121212" marker-end="url(#a1)"/>
+<text x="302" y="378" fill="#4d5459">folosește entitățile</text>
+
+<rect x="40" y="396" width="500" height="84" rx="4" fill="#e3ecf0" stroke="#121212" stroke-width="2"/>
+<text x="60" y="428" font-weight="600" font-size="16">Itinerar.Domain</text>
+<text x="60" y="456">RefreshToken · ClientType · RevocationReason</text>
+
+<rect x="640" y="250" width="280" height="230" rx="4" fill="#2e6f8e"/>
+<text x="660" y="280" fill="#fff" font-weight="600" font-size="16">Itinerar.Infrastructure</text>
+<g fill="#fff">
+<text x="660" y="312">ASP.NET Core Identity</text>
+<text x="660" y="338">EF Core 10 + Npgsql, migrații</text>
+<text x="660" y="364">JWT HS256 (15 min)</text>
+<text x="660" y="390">MailKit + coadă de emailuri</text>
+<text x="660" y="416">Data Protection în baza de date</text>
+</g>
+
+<path d="M540 162H780V248" fill="none" stroke="#121212" marker-end="url(#a1)"/>
+<text x="560" y="152" fill="#4d5459">înregistrează în DI la pornire</text>
+<line x1="640" y1="300" x2="542" y2="300" stroke="#121212" marker-end="url(#a1)"/>
+<text x="590" y="290" text-anchor="middle" fill="#4d5459" font-size="12">implementează</text>
+<line x1="640" y1="440" x2="542" y2="440" stroke="#121212" marker-end="url(#a1)"/>
+<text x="590" y="430" text-anchor="middle" fill="#4d5459" font-size="12">mapează</text>
+
+<rect x="640" y="516" width="130" height="48" rx="4" fill="none" stroke="#121212"/>
+<text x="705" y="545" text-anchor="middle" font-weight="600">PostgreSQL 17</text>
+<rect x="790" y="516" width="130" height="48" rx="4" fill="none" stroke="#121212"/>
+<text x="855" y="545" text-anchor="middle" font-weight="600">SMTP · Mailpit</text>
+<line x1="705" y1="480" x2="705" y2="514" stroke="#121212" marker-end="url(#a1)"/>
+<line x1="855" y1="480" x2="855" y2="514" stroke="#121212" marker-end="url(#a1)"/>
+
+<text x="40" y="545" fill="#4d5459">Săgeata = „depinde de”. Spre Domain nu pleacă nicio săgeată.</text>
+</g>
+</svg>

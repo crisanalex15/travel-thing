@@ -1,0 +1,31 @@
+# Servicii pentru dezvoltarea locală. Pornire: docker compose up -d
+# Parolele de aici sunt DOAR pentru mediul local; în rest, secretele stau în user-secrets.
+name: itinerar
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: itinerar
+      POSTGRES_USER: itinerar
+      POSTGRES_PASSWORD: itinerar_dev
+    ports:
+      # 5433 pe host: pe mașina de dezvoltare, 5432 e deja ocupat de un PostgreSQL instalat local.
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itinerar -d itinerar"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Prinde toate emailurile trimise de API. Interfață web: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # interfața web
+
+volumes:
+  postgres-data:
