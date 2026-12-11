@@ -16,6 +16,20 @@ tests/
 
 Deciziile de design sunt în `openspec/changes/schelet-backend-conturi/design.md` (după arhivare, în `openspec/specs/`).
 
+## Diagrame
+
+Fișierele SVG sunt în [`docs/diagrame/backend/`](../docs/diagrame/backend/).
+
+| Diagramă | Ce arată |
+|---|---|
+| [Straturi](../docs/diagrame/backend/01-straturi.svg) | Cine de cine depinde: Api, Application, Domain, Infrastructure, PostgreSQL, SMTP |
+| [Login și refresh](../docs/diagrame/backend/02-login-refresh.svg) | Login web, access token expirat, refresh cu cookie-ul |
+| [Rotirea refresh token-ului](../docs/diagrame/backend/03-rotire-refresh-token.svg) | Lanțul A → B → C și revocarea sesiunii la refolosire |
+| [Emailuri](../docs/diagrame/backend/04-emailuri.svg) | Înregistrare, coada de emailuri, confirmarea prin link |
+| [Baza de date](../docs/diagrame/backend/05-baza-de-date.svg) | Tabelele `AspNetUsers`, `RefreshTokens`, `DataProtectionKeys` |
+
+![Straturile backend-ului](../docs/diagrame/backend/01-straturi.svg)
+
 ## Ce îți trebuie
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0)

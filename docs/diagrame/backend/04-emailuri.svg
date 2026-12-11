@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" viewBox="0 0 980 300" role="img" aria-label="Fluxul de confirmare: clientul trimite register, AccountService creează contul și pune emailul în coadă, EmailDispatcher îl trimite prin SMTP, utilizatorul dă click pe link și pagina web trimite confirm-email, care răspunde 204.">
+<rect width="980" height="300" fill="#ffffff"/>
+<defs>
+<marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#121212"/></marker>
+</defs>
+<g font-size="13">
+<rect x="20" y="30" width="170" height="70" rx="4" fill="#ffffff" stroke="#121212"/>
+<text x="105" y="60" text-anchor="middle" font-weight="600">Client</text>
+<text x="105" y="82" text-anchor="middle" fill="#4d5459">POST /auth/register</text>
+<rect x="280" y="30" width="170" height="70" rx="4" fill="#e3120b"/>
+<text x="365" y="60" text-anchor="middle" font-weight="600" fill="#fff">AccountService</text>
+<text x="365" y="82" text-anchor="middle" fill="#fff">cont + token 24 h</text>
+<rect x="540" y="30" width="170" height="70" rx="4" fill="#ffffff" stroke="#121212"/>
+<text x="625" y="60" text-anchor="middle" font-weight="600">Coadă de emailuri</text>
+<text x="625" y="82" text-anchor="middle" fill="#4d5459">Channel în memorie</text>
+<rect x="800" y="30" width="170" height="70" rx="4" fill="#2e6f8e"/>
+<text x="885" y="60" text-anchor="middle" font-weight="600" fill="#fff">EmailDispatcher</text>
+<text x="885" y="82" text-anchor="middle" fill="#fff">serviciu de fundal</text>
+
+<line x1="190" y1="65" x2="278" y2="65" stroke="#121212" marker-end="url(#a4)"/>
+<text x="234" y="56" text-anchor="middle" font-size="12">cont nou</text>
+<line x1="450" y1="65" x2="538" y2="65" stroke="#121212" marker-end="url(#a4)"/>
+<text x="494" y="56" text-anchor="middle" font-size="12">pune mesajul</text>
+<line x1="710" y1="65" x2="798" y2="65" stroke="#121212" marker-end="url(#a4)"/>
+<text x="754" y="56" text-anchor="middle" font-size="12">îl citește</text>
+<path d="M280 92H230V118" fill="none" stroke="#121212" stroke-dasharray="6 4"/>
+<path d="M230 118H105V102" fill="none" stroke="#121212" stroke-dasharray="6 4" marker-end="url(#a4)"/>
+<text x="168" y="136" text-anchor="middle" font-size="12" fill="#4d5459">202 imediat</text>
+
+<line x1="885" y1="100" x2="885" y2="188" stroke="#121212" marker-end="url(#a4)"/>
+<text x="895" y="150" font-size="12">MailKit</text>
+
+<rect x="800" y="190" width="170" height="70" rx="4" fill="#ffffff" stroke="#121212"/>
+<text x="885" y="220" text-anchor="middle" font-weight="600">SMTP · Mailpit</text>
+<text x="885" y="242" text-anchor="middle" fill="#4d5459">inbox-ul omului</text>
+<rect x="540" y="190" width="170" height="70" rx="4" fill="#ffffff" stroke="#121212"/>
+<text x="625" y="220" text-anchor="middle" font-weight="600">Pagina /confirmare</text>
+<text x="625" y="242" text-anchor="middle" fill="#4d5459">aplicația web</text>
+<rect x="280" y="190" width="170" height="70" rx="4" fill="#e3120b"/>
+<text x="365" y="220" text-anchor="middle" font-weight="600" fill="#fff">AccountService</text>
+<text x="365" y="242" text-anchor="middle" fill="#fff">confirmă emailul</text>
+<rect x="20" y="190" width="170" height="70" rx="4" fill="#e3ecf0" stroke="#121212" stroke-width="2"/>
+<text x="105" y="220" text-anchor="middle" font-weight="600">Cont activ</text>
+<text x="105" y="242" text-anchor="middle" fill="#4d5459">poate face login</text>
+
+<line x1="800" y1="225" x2="712" y2="225" stroke="#121212" marker-end="url(#a4)"/>
+<text x="756" y="216" text-anchor="middle" font-size="12">click link</text>
+<line x1="540" y1="225" x2="452" y2="225" stroke="#121212" marker-end="url(#a4)"/>
+<text x="496" y="216" text-anchor="middle" font-size="12">confirm-email</text>
+<line x1="280" y1="225" x2="192" y2="225" stroke="#121212" marker-end="url(#a4)"/>
+<text x="236" y="216" text-anchor="middle" font-size="12">204</text>
+</g>
+</svg>

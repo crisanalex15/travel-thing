@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" viewBox="0 0 960 380" role="img" aria-label="Lanț de refresh token-uri A, B, C în aceeași sesiune. A și B sunt rotite, C e activ. Dacă A e trimis din nou, serverul detectează refolosirea și revocă A, B și C.">
+<rect width="960" height="380" fill="#ffffff"/>
+<defs>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#121212"/></marker>
+<marker id="a3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e3120b"/></marker>
+</defs>
+<g font-size="13">
+<path d="M40 40V28H920V40" fill="none" stroke="#121212"/>
+<text x="480" y="20" text-anchor="middle" fill="#4d5459">o sesiune = un SessionId comun, din login până la logout</text>
+
+<rect x="40" y="56" width="230" height="100" rx="4" fill="#e3ecf0" stroke="#121212"/>
+<text x="60" y="86" font-weight="600" font-size="15">Token A</text>
+<text x="60" y="112">creat la login</text>
+<text x="60" y="136" fill="#4d5459">ReplacedById → B</text>
+
+<rect x="365" y="56" width="230" height="100" rx="4" fill="#e3ecf0" stroke="#121212"/>
+<text x="385" y="86" font-weight="600" font-size="15">Token B</text>
+<text x="385" y="112">creat la refresh #1</text>
+<text x="385" y="136" fill="#4d5459">ReplacedById → C</text>
+
+<rect x="690" y="56" width="230" height="100" rx="4" fill="#2e6f8e"/>
+<text x="710" y="86" font-weight="600" font-size="15" fill="#fff">Token C · activ</text>
+<text x="710" y="112" fill="#fff">creat la refresh #2</text>
+<text x="710" y="136" fill="#fff">expiră în 30 de zile</text>
+
+<line x1="270" y1="106" x2="363" y2="106" stroke="#121212" marker-end="url(#a3)"/>
+<text x="317" y="98" text-anchor="middle">refresh</text>
+<line x1="595" y1="106" x2="688" y2="106" stroke="#121212" marker-end="url(#a3)"/>
+<text x="642" y="98" text-anchor="middle">refresh</text>
+
+<rect x="40" y="236" width="230" height="96" rx="4" fill="none" stroke="#e3120b" stroke-width="2"/>
+<text x="60" y="266" font-weight="600" fill="#e3120b">Token A trimis din nou</text>
+<text x="60" y="292">copiat de altcineva sau</text>
+<text x="60" y="314">două refresh-uri simultane</text>
+<line x1="155" y1="234" x2="155" y2="158" stroke="#e3120b" stroke-dasharray="5 4" marker-end="url(#a3r)"/>
+<text x="165" y="202" fill="#e3120b">A e deja rotit</text>
+
+<line x1="270" y1="284" x2="363" y2="284" stroke="#e3120b" marker-end="url(#a3r)"/>
+<rect x="365" y="236" width="555" height="96" rx="4" fill="#e3120b"/>
+<text x="385" y="266" font-weight="600" fill="#fff">Refolosire detectată → RevokeSessionAsync</text>
+<text x="385" y="292" fill="#fff">A, B și C primesc RevokedAt, motiv ReuseDetected</text>
+<text x="385" y="314" fill="#fff">răspuns 401, cookie șters · login din nou pe dispozitiv</text>
+</g>
+</svg>
