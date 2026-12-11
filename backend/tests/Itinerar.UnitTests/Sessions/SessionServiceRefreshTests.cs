@@ -17,7 +17,7 @@ public sealed class SessionServiceRefreshTests
 
     public SessionServiceRefreshTests() =>
         _sessions = new SessionService(
-            new StubAccounts(new PasswordCheckResult.Success(Ana), Ana), new StubIssuer(Now), _store, _clock);
+            new StubAccounts(new PasswordCheckResult.Success(Ana), Ana), new StubIssuer(Now), _store, StubGoogleValidator.Unused, _clock);
 
     [Fact]
     public async Task Rotirea_produce_un_lant_in_aceeasi_sesiune_iar_tokenul_vechi_nu_mai_e_activ()

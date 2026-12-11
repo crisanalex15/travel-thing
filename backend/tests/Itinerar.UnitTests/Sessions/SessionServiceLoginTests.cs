@@ -73,5 +73,5 @@ public sealed class SessionServiceLoginTests
     };
 
     private SessionService Service(PasswordCheckResult check) =>
-        new(new StubAccounts(check, Ana), new StubIssuer(Now), _store, _clock);
+        new(new StubAccounts(check, Ana), new StubIssuer(Now), _store, StubGoogleValidator.Unused, _clock);
 }

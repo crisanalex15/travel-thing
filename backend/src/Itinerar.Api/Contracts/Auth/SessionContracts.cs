@@ -26,6 +26,21 @@ public sealed record LoginRequest
     public ClientKind? ClientType { get; init; }
 }
 
+/// <summary>Login cu Google: ID token-ul primit de aplicație de la Google (Google Identity Services pe web).</summary>
+public sealed record GoogleLoginRequest
+{
+    /// <summary>Un ID token Google are de obicei sub 2 KB; limita oprește corpurile uriașe.</summary>
+    public const int MaxIdTokenLength = 4096;
+
+    [Required(ErrorMessage = "ID token-ul Google este obligatoriu.")]
+    [MaxLength(MaxIdTokenLength, ErrorMessage = "ID token-ul Google este prea lung.")]
+    public string IdToken { get; init; } = string.Empty;
+
+    /// <summary>„web” (refresh token în cookie httpOnly) sau „mobile” (refresh token în răspuns).</summary>
+    [Required(ErrorMessage = "Tipul clientului este obligatoriu: web sau mobile.")]
+    public ClientKind? ClientType { get; init; }
+}
+
 /// <summary>Pentru aplicația mobilă; web-ul trimite refresh token-ul în cookie.</summary>
 public sealed record RefreshTokenRequest
 {

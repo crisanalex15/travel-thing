@@ -88,6 +88,7 @@ Endpoint-urile sunt sub `/auth`. Contractul complet e în Scalar (<http://localh
 | `POST /auth/confirm-email` | confirmă emailul cu `userId` + `token` din link |
 | `POST /auth/resend-confirmation` | retrimite linkul de confirmare (mereu `202`) |
 | `POST /auth/login` | deschide o sesiune; `clientType`: `web` (refresh token în cookie) sau `mobile` (în răspuns) |
+| `POST /auth/google` | deschide o sesiune cu un ID token Google (`idToken` + `clientType`); creează contul sau îl leagă de cel cu același email. Răspuns ca la `login` |
 | `POST /auth/refresh` | schimbă refresh token-ul pe unul nou (din cookie sau din corp) |
 | `POST /auth/logout` | închide sesiunea curentă |
 | `POST /auth/logout-all` | închide toate sesiunile (cere token de acces) |
@@ -115,6 +116,10 @@ curl -k -c cookies.txt -X POST $API/auth/login -H "Content-Type: application/jso
 
 # 4. Contul curent -> 200
 curl -k -H "Authorization: Bearer <accessToken>" $API/auth/me
+
+# 4b. Alternativ, login cu Google. ID token-ul îl dă Google Identity Services în pagina web
+#     (butonul „Continuă cu Google”, client ID-ul din Google:ClientIds); aici nu se poate obține cu curl.
+curl -k -c cookies.txt -X POST $API/auth/google -H "Content-Type: application/json"   -d '{"idToken":"<ID token de la Google>","clientType":"web"}'
 
 # 5. Refresh cu cookie-ul -> 200, cookie nou (cel vechi nu mai e valid)
 curl -k -b cookies.txt -c cookies.txt -X POST $API/auth/refresh
@@ -154,3 +159,4 @@ Testele de integrare pornesc singure un container PostgreSQL, deci Docker trebui
 | `Jwt:Issuer`, `Jwt:Audience`, `Jwt:AccessTokenLifetime` | `appsettings.json` | emitentul, audiența și durata token-ului (max. 15 min) |
 | `Web:BaseUrl` | `appsettings.Development.json` | aplicația web: linkurile din emailuri și originea permisă de CORS |
 | `Smtp:*` | `appsettings.Development.json` | serverul SMTP (Mailpit în dezvoltare) |
+| `Google:ClientIds` | `appsettings.Development.json` | OAuth Client ID-urile (web, Android) pentru care se acceptă ID token-uri Google. Nu sunt secrete. Lista goală oprește `POST /auth/google` |

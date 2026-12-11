@@ -138,6 +138,35 @@ public sealed class AuthController(AccountService accounts, SessionService sessi
     }
 
     /// <summary>
+    /// Deschide o sesiune pe baza unui ID token Google. Contul se creează sau se leagă după emailul verificat de Google.
+    /// Răspunsul e același ca la <c>POST /auth/login</c>.
+    /// </summary>
+    [HttpPost("google")]
+    [ProducesResponseType<SessionResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Google(GoogleLoginRequest request, CancellationToken cancellationToken)
+    {
+        var clientType = request.ClientType == ClientKind.Mobile ? ClientType.Mobile : ClientType.Web;
+        var outcome = await sessions.LoginWithGoogleAsync(request.IdToken, clientType, cancellationToken);
+
+        return outcome switch
+        {
+            GoogleLoginOutcome.Success(var tokens) => Session(tokens),
+            GoogleLoginOutcome.EmailNotVerified => Problem(
+                statusCode: StatusCodes.Status403Forbidden,
+                title: "Emailul contului Google nu este verificat.",
+                detail: "Verifică adresa de email în contul Google sau intră cu email și parolă."),
+            GoogleLoginOutcome.NotConfigured => Problem(
+                statusCode: StatusCodes.Status404NotFound,
+                title: "Autentificarea cu Google nu este activată."),
+            _ => Problem(statusCode: StatusCodes.Status401Unauthorized, title: "Autentificarea cu Google a eșuat."),
+        };
+    }
+
+    /// <summary>
     /// Reînnoiește sesiunea: refresh token-ul vine din cookie (web) sau din corp (mobil), iar cel nou pleacă
     /// pe canalul sesiunii. Fiecare token se poate folosi o singură dată.
     /// </summary>

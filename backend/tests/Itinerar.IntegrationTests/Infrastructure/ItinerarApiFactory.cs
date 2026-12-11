@@ -1,4 +1,6 @@
+using Itinerar.Infrastructure.Auth.Google;
 using Itinerar.Infrastructure.Email;
+using Itinerar.Tests.Shared;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -22,6 +24,9 @@ public sealed class ItinerarApiFactory : WebApplicationFactory<Program>, IAsyncL
     /// <summary>Emailurile trimise de API în timpul testelor.</summary>
     public FakeEmailTransport Emails { get; } = new();
 
+    /// <summary>ID token-uri Google semnate cu cheia de test pe care API-ul o acceptă în locul cheilor Google.</summary>
+    public GoogleTestTokens GoogleTokens { get; } = new();
+
     public Task InitializeAsync() => _postgres.StartAsync();
 
     async Task IAsyncLifetime.DisposeAsync()
@@ -35,7 +40,10 @@ public sealed class ItinerarApiFactory : WebApplicationFactory<Program>, IAsyncL
         builder.UseEnvironment("Testing");
         TestSettings.Apply(builder, ConnectionString);
         builder.ConfigureTestServices(services =>
-            services.Replace(ServiceDescriptor.Singleton<IEmailTransport>(Emails)));
+        {
+            services.Replace(ServiceDescriptor.Singleton<IEmailTransport>(Emails));
+            services.Replace(ServiceDescriptor.Singleton<IGoogleSigningKeyProvider>(new TestGoogleSigningKeys(GoogleTokens)));
+        });
     }
 }
 
@@ -51,7 +59,15 @@ public static class TestSettings
         builder.UseSetting("Smtp:Host", "localhost");
         builder.UseSetting("Smtp:Port", "1025");
         builder.UseSetting("Smtp:FromAddress", "no-reply@itinerar.test");
+        builder.UseSetting("Google:ClientIds:0", GoogleTestTokens.ClientId);
     }
+}
+
+/// <summary>Cheia de test în locul cheilor publice Google: testele nu vorbesc cu Google.</summary>
+internal sealed class TestGoogleSigningKeys(GoogleTestTokens tokens) : IGoogleSigningKeyProvider
+{
+    public Task<IReadOnlyCollection<Microsoft.IdentityModel.Tokens.SecurityKey>> GetKeysAsync(CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyCollection<Microsoft.IdentityModel.Tokens.SecurityKey>>([tokens.PublicKey]);
 }
 
 [CollectionDefinition(Name)]

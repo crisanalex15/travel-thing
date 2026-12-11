@@ -1,4 +1,5 @@
 using Itinerar.Application.Abstractions.Accounts;
+using Itinerar.Application.Abstractions.Google;
 using Itinerar.Application.Abstractions.Sessions;
 using Itinerar.Domain.Sessions;
 
@@ -9,6 +10,7 @@ public sealed class SessionService(
     IAccountStore accounts,
     IAccessTokenIssuer accessTokens,
     IRefreshTokenStore refreshTokens,
+    IGoogleIdTokenValidator googleTokens,
     TimeProvider clock)
 {
     /// <summary>Un refresh token expiră după cel mult 30 de zile de la emitere.</summary>
@@ -21,12 +23,7 @@ public sealed class SessionService(
         switch (check)
         {
             case PasswordCheckResult.Success(var account):
-                var refreshToken = RefreshTokenSecret.Generate();
-                var stored = RefreshToken.StartSession(
-                    account.Id, RefreshTokenSecret.Hash(refreshToken), clientType, clock.GetUtcNow(), RefreshTokenLifetime);
-                refreshTokens.Add(stored);
-                await refreshTokens.SaveChangesAsync(cancellationToken);
-                return new LoginOutcome.Success(Tokens(account, stored, refreshToken));
+                return new LoginOutcome.Success(await OpenSessionAsync(account, clientType, cancellationToken));
 
             case PasswordCheckResult.EmailNotConfirmed:
                 return new LoginOutcome.EmailNotConfirmed();
@@ -36,6 +33,31 @@ public sealed class SessionService(
 
             default:
                 return new LoginOutcome.InvalidCredentials();
+        }
+    }
+
+    /// <summary>
+    /// Deschide o sesiune pe baza unui ID token Google (change-ul login-google, design.md, decizia 5): aceleași
+    /// token-uri ca la parolă. Blocarea după parole greșite nu se aplică aici.
+    /// </summary>
+    public async Task<GoogleLoginOutcome> LoginWithGoogleAsync(
+        string idToken, ClientType clientType, CancellationToken cancellationToken)
+    {
+        var validation = await googleTokens.ValidateAsync(idToken, cancellationToken);
+        switch (validation)
+        {
+            case GoogleTokenValidation.Valid(var identity):
+                var account = await accounts.SignInWithGoogleAsync(identity, cancellationToken);
+                return new GoogleLoginOutcome.Success(await OpenSessionAsync(account, clientType, cancellationToken));
+
+            case GoogleTokenValidation.EmailNotVerified:
+                return new GoogleLoginOutcome.EmailNotVerified();
+
+            case GoogleTokenValidation.NotConfigured:
+                return new GoogleLoginOutcome.NotConfigured();
+
+            default:
+                return new GoogleLoginOutcome.InvalidToken();
         }
     }
 
@@ -97,6 +119,17 @@ public sealed class SessionService(
     public Task RevokeAllAsync(Guid userId, RevocationReason reason, CancellationToken cancellationToken) =>
         refreshTokens.RevokeAllForUserAsync(userId, reason, clock.GetUtcNow(), cancellationToken);
 
+    /// <summary>O sesiune nouă: primul refresh token al ei, salvat doar ca hash, plus token-ul de acces.</summary>
+    private async Task<SessionTokens> OpenSessionAsync(Account account, ClientType clientType, CancellationToken cancellationToken)
+    {
+        var refreshToken = RefreshTokenSecret.Generate();
+        var stored = RefreshToken.StartSession(
+            account.Id, RefreshTokenSecret.Hash(refreshToken), clientType, clock.GetUtcNow(), RefreshTokenLifetime);
+        refreshTokens.Add(stored);
+        await refreshTokens.SaveChangesAsync(cancellationToken);
+        return Tokens(account, stored, refreshToken);
+    }
+
     private SessionTokens Tokens(Account account, RefreshToken stored, string refreshToken) =>
         new(accessTokens.Issue(account), refreshToken, stored.ExpiresAt, stored.ClientType);
 }
@@ -131,4 +164,19 @@ public abstract record LoginOutcome
     public sealed record EmailNotConfirmed : LoginOutcome;
 
     public sealed record LockedOut(DateTimeOffset Until) : LoginOutcome;
+}
+
+public abstract record GoogleLoginOutcome
+{
+    private GoogleLoginOutcome()
+    {
+    }
+
+    public sealed record Success(SessionTokens Tokens) : GoogleLoginOutcome;
+
+    public sealed record InvalidToken : GoogleLoginOutcome;
+
+    public sealed record EmailNotVerified : GoogleLoginOutcome;
+
+    public sealed record NotConfigured : GoogleLoginOutcome;
 }

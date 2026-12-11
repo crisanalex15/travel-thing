@@ -1,7 +1,9 @@
 using Itinerar.Application.Abstractions.Accounts;
 using Itinerar.Application.Abstractions.Email;
+using Itinerar.Application.Abstractions.Google;
 using Itinerar.Application.Abstractions.Sessions;
 using Itinerar.Infrastructure.Auth;
+using Itinerar.Infrastructure.Auth.Google;
 using Itinerar.Infrastructure.Email;
 using Itinerar.Infrastructure.Identity;
 using Itinerar.Infrastructure.Persistence;
@@ -50,6 +52,13 @@ public static class DependencyInjection
         services.AddScoped<IRefreshTokenStore, EfRefreshTokenStore>();
         services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
         services.AddJwtAuthentication();
+
+        services.AddOptions<GoogleAuthOptions>()
+            .BindConfiguration(GoogleAuthOptions.SectionName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        services.AddSingleton<IGoogleSigningKeyProvider, GoogleOpenIdSigningKeyProvider>();
+        services.AddSingleton<IGoogleIdTokenValidator, GoogleIdTokenValidator>();
 
         services.AddSingleton<EmailQueue>();
         services.AddSingleton<IEmailSender, QueuedEmailSender>();
