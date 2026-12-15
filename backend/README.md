@@ -158,5 +158,5 @@ Testele de integrare pornesc singure un container PostgreSQL, deci Docker trebui
 | `Jwt:SigningKey` | user-secrets | cheia HS256 pentru token-urile de acces (≥ 32 de caractere) |
 | `Jwt:Issuer`, `Jwt:Audience`, `Jwt:AccessTokenLifetime` | `appsettings.json` | emitentul, audiența și durata token-ului (max. 15 min) |
 | `Web:BaseUrl` | `appsettings.Development.json` | aplicația web: linkurile din emailuri și originea permisă de CORS |
-| `Smtp:*` | `appsettings.Development.json` | serverul SMTP (Mailpit în dezvoltare) |
+| `Smtp:*` | `appsettings.Development.json` | serverul SMTP: în dezvoltare Mailpit, pe `localhost:2525` (portul 1025 din container) |
 | `Google:ClientIds` | `appsettings.Development.json` | OAuth Client ID-urile (web, Android) pentru care se acceptă ID token-uri Google. Nu sunt secrete. Lista goală oprește `POST /auth/google` |

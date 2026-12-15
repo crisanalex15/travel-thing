@@ -7,13 +7,18 @@ Aplicație web și mobilă pentru **planificarea călătoriilor cu mașina**, **
 ## Structura repo-ului
 
 ```
-backend/     API .NET 8, pe straturi: Api / Application / Domain / Infrastructure   (în lucru)
-web/         aplicația web: React + TypeScript                                        (în lucru)
+backend/     API .NET 10, pe straturi: Api / Application / Domain / Infrastructure  (în lucru)
+web/         aplicația web: React + TypeScript + Vite                                 (în lucru)
 mobile/      aplicația Android: React Native (Expo)                                   (planificat)
 docs/        planul proiectului și documente pentru licență
 openspec/    specificațiile funcționalităților (OpenSpec)
 legacy/      codul vechi Travel-Thing, ca referință până e înlocuit
 ```
+
+## Pornire
+
+- backend: [backend/README.md](backend/README.md)
+- web: [web/README.md](web/README.md)
 
 ## Documentație
 

@@ -11,7 +11,8 @@ services:
       POSTGRES_PASSWORD: itinerar_dev
     ports:
       # 5433 pe host: pe mașina de dezvoltare, 5432 e deja ocupat de un PostgreSQL instalat local.
-      - "5433:5432"
+      # Doar pe 127.0.0.1: baza nu e accesibilă din rețeaua locală (Wi-Fi), doar de pe calculatorul tău.
+      - "127.0.0.1:5433:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -24,8 +25,9 @@ services:
   mailpit:
     image: axllent/mailpit:latest
     ports:
-      - "1025:1025"   # SMTP
-      - "8025:8025"   # interfața web
+      # 2525 pe host: 1025 poate fi luat ca port temporar de alte servicii Windows (de ex. Apple Mobile Device).
+      - "127.0.0.1:2525:1025"   # SMTP
+      - "127.0.0.1:8025:8025"   # interfața web
 
 volumes:
   postgres-data:
