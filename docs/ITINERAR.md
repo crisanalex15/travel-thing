@@ -68,7 +68,7 @@ Codul vechi se află acum în `legacy/` (`legacy/backend`, `legacy/web`) și e m
 | # | Subiect | Decizie |
 |---|---|---|
 | 1 | Backend | Trece pe **.NET 10** (LTS până în noiembrie 2028), refăcut ca **API REST pe straturi** (Api / Application / Domain / Infrastructure), fără pagini Razor. .NET 8 și .NET 9 au ieșit din suport pe 10 noiembrie 2026 (decizie din 4 decembrie 2026) |
-| 2 | Frontend web | Rămâne **React**, trecut pe **TypeScript**, cu rutare pe pagini, bibliotecă de componente și gestionarea cererilor către API |
+| 2 | Frontend web | Rămâne **React** (19), trecut pe **TypeScript** strict, cu Vite. Componente **Mantine**, pagini cu **React Router**, cereri prin **TanStack Query** și un client tipizat **generat din OpenAPI-ul backend-ului** (openapi-typescript + openapi-fetch). Token-ul de acces stă doar în memorie, iar sesiunea se reia din cookie-ul httpOnly (change-ul `schelet-web`, decembrie 2026) |
 | 3 | Hărți și locuri | **Google Maps Platform**: Places API (New) pentru atracții, hoteluri, restaurante, pârtii și benzinării, inclusiv **căutare de-a lungul traseului**. Harta devine și ea Google, pentru că termenii Google nu permit date Google pe hartă OpenStreetMap |
 | 4 | Conturi și date | Același cont pe web și mobil (**token-uri JWT**, opțional login cu Google). Baza de date trece pe **PostgreSQL** |
 | 5 | Design | **Refresh ușor**: păstrăm ideea și culorile, refacem structura paginilor |
@@ -324,7 +324,7 @@ Pașii, în detaliu:
 - [x] Model social: ambele (membri + vizibilitate)
 - [x] Tema e aprobată
 - [x] **Rezervorul:** nu mai e nevoie de el. Costul carburantului se calculează pe distanța totală (secțiunea 5)
-- [ ] Mașinile electrice: scoase din licență? (propunere)
+- [ ] Mașinile electrice: scoase din licență? (amânat, de discutat mai târziu)
 - [ ] Praguri: suprapunere minimă (25%?), lățimea fâșiei (2–3 km?)
 - [x] Cheile OpenRouteService și OpenTripMap expuse în repo-ul public au fost regenerate
 - [x] Cont Google Cloud cu facturare: proiect creat, cheie de server în user-secrets (`GoogleMaps:ServerApiKey`), cheie de web restricționată pe site

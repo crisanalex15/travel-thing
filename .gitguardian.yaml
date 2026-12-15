@@ -1,0 +1,10 @@
+# Configurare GitGuardian (scanarea secretelor din commit-uri și PR-uri).
+# Testele conțin parole și token-uri inventate (utilizatori de test, chei RSA generate în test);
+# nu sunt secrete reale, așa că nu le mai raportăm. Secretele reale stau în user-secrets și .env.local.
+version: 2
+secret:
+  ignored_paths:
+    - "backend/tests/**"
+    - "web/src/**/*.test.ts"
+    - "web/src/**/*.test.tsx"
+    - "web/src/test/**"
