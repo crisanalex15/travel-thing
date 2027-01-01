@@ -41,7 +41,8 @@ describe('/autentificare cu email și parolă', () => {
 
     await login(user)
 
-    expect(await screen.findByRole('heading', { name: `Bună, ${me.displayName}!` })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Planifică un drum' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Contul meu' })).toBeInTheDocument()
     expect(location()).toBe('/')
   })
 
@@ -113,7 +114,7 @@ describe('/autentificare cu Google', () => {
         parent.innerHTML = '<div role="button">Continuă cu Google</div>'
       }),
     }
-    window.google = { accounts: { id: google } }
+    Object.assign(window, { google: { accounts: { id: google } } })
     vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'client-web.apps.googleusercontent.com')
     /** Ce face Google după ce persoana își alege contul. */
     const chooseAccount = (credential: string) => {
@@ -190,6 +191,6 @@ describe('/autentificare cu Google', () => {
     expect(screen.queryByText('sau cu email și parolă')).not.toBeInTheDocument()
 
     await login(user)
-    expect(await screen.findByRole('heading', { name: `Bună, ${me.displayName}!` })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Contul meu' })).toBeInTheDocument()
   })
 })

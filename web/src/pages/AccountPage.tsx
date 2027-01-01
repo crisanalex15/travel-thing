@@ -6,13 +6,17 @@ import { api } from '../api/client'
 import { useMe } from '../api/me'
 import { expectOk, problemOf } from '../api/problems'
 import { endSession } from '../auth/session'
+import { AppHeader } from '../components/AppHeader'
 
-export function HomePage() {
+/** Pagina contului (`/cont`, protejată): datele contului și deconectarea. */
+export function AccountPage() {
   const navigate = useNavigate()
   const me = useMe()
 
+  // Întâi pleacă de pe pagina protejată, apoi închide sesiunea: altfel `RequireAuth` de pe /cont
+  // ar trimite persoana la autentificare, cu „inapoi” spre cont.
   const leave = () => {
-    navigate('/autentificare', { replace: true })
+    void navigate('/', { replace: true, flushSync: true })
     endSession()
   }
 
@@ -31,18 +35,7 @@ export function HomePage() {
 
   return (
     <Box mih="100vh" bg="itinerar.0">
-      <Box component="header" bg="itinerar.7" c="white" py="sm">
-        <Container size="md">
-          <Group justify="space-between">
-            <Text fz={22} fw={700}>
-              Itinerar
-            </Text>
-            <Button variant="white" color="itinerar.8" size="xs" onClick={() => logout.mutate()} loading={logout.isPending}>
-              Deconectare
-            </Button>
-          </Group>
-        </Container>
-      </Box>
+      <AppHeader />
 
       <Container size="md" py="xl">
         <Paper withBorder shadow="sm" p="xl" radius="lg">
@@ -60,8 +53,10 @@ export function HomePage() {
                 </Title>
                 <Text c="dimmed">{me.data.email}</Text>
               </Stack>
-              <Text>Planificarea călătoriilor vine în curând: traseu, cost estimat și istoricul cheltuielilor.</Text>
               <Group>
+                <Button onClick={() => logout.mutate()} loading={logout.isPending}>
+                  Deconectare
+                </Button>
                 <Button variant="default" onClick={() => logoutAll.mutate()} loading={logoutAll.isPending}>
                   Deconectare de pe toate dispozitivele
                 </Button>

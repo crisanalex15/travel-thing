@@ -1,0 +1,2793 @@
+<!doctype html>
+<html lang="ro" style="overflow: hidden;">
+
+<head>
+        <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <meta name="apple-itunes-app" content="app-id=1279402053">
+    <meta name="google-play-app" content="app-id=ro.peco.online">
+    <link hreflang="ro" href="https://www.peco-online.ro/index.php" />
+    <link rel="alternate" hreflang="en" href="https://www.peco-online.ro/index_en.php" />
+    <link rel="alternate" hreflang="hu-RO" href="https://www.peco-online.ro/index_hu.php" />
+    <link rel="alternate" hreflang="x-default" href="https://www.peco-online.ro/index_en.php" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="imagini/app_icon.png">
+    <link rel="stylesheet" type="text/css" href="css/jquery.funnyText.css">
+    <link rel="stylesheet" type="text/css" href="css/new.css">
+    <title>Pret benzina, motorina | Carburant Petrom, OMV, Rompetrol, Lukoil, Mol</title>
+    <meta name="description"
+        content="Gaseste cel mai mic pret la motorina, benzina, GPL din localitatea sau judetul tau. Preturile din peste 1400 de statii sunt actualizate zilnic.">
+    <meta name="keywords" content="Bucuresti, Cluj Napoca, Timisoara, Iasi, Constanta, carburant, carburanti, benzina, motorina, preț, motorină, benzină, azi, preturi, monitorul preturilor, litru">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous">
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8552136040289550"
+        crossorigin="anonymous"></script>
+</head>
+
+<body style="overflow: hidden;">
+    <div id="map"></div>
+    <div class="d-flex justify-content-center">
+        <h1 class="funnyText">PECO ONLINE</h1>
+    </div>
+
+    <!-- <div class="top-banner-main-page" style="position: absolute; left: 50%; transform: translateX(-50%); top: 0px;">
+
+    <ins class="adsbygoogle d-block d-md-none" style="display:inline-block;width:320px;height:50px"
+
+        data-ad-client="ca-pub-8552136040289550" data-ad-slot="4730134807"></ins>
+
+    <script>
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+
+    </script>
+
+    <ins class="adsbygoogle d-none d-md-block" style="display:inline-block;width:468px;height:60px"
+
+        data-ad-client="ca-pub-8552136040289550" data-ad-slot="7481017699"></ins>
+
+    <script>
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+
+    </script>
+
+</div> -->
+
+<div style="position: absolute; left: 60px; transform: translateY(-50%); top: 50%;">
+
+    <ins class="adsbygoogle d-none d-xl-block" style="display:inline-block;width:160px;height:600px"
+
+        data-ad-client="ca-pub-8552136040289550" data-ad-slot="4730134807"></ins>
+
+    <script>
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+
+    </script>
+
+</div>
+
+<div style="position: absolute; right: 60px; transform: translateY(-50%); top: 50%;">
+
+    <ins class="adsbygoogle d-none d-xl-block" style="display:inline-block;width:160px;height:600px"
+
+        data-ad-client="ca-pub-8552136040289550" data-ad-slot="4730134807"></ins>
+
+    <script>
+
+    (adsbygoogle = window.adsbygoogle || []).push({});
+
+    </script>
+
+</div>
+    <div class="position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1111">
+
+    <div id="liveToast" class="toast align-items-center text-bg-warning" role="alert" aria-live="assertive"
+
+        aria-atomic="true">
+
+        <div class="d-flex">
+
+            <div class="toast-body" id="toastMessage">
+
+            </div>
+
+            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+
+        </div>
+
+    </div>
+
+</div>
+    <div class="search-container d-flex align-items-start">
+        <div class="me-2">
+            <a class="actionButtonLink link-underline link-underline-opacity-0 text-body" href="/ruta.php">
+                <div class="actionButtonSquare bg-white rounded-4 shadow-lg d-flex align-items-center justify-content-center">
+                    <svg width="20px" height="20px" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M6.57143 20C5.38762 20 4.37733 19.5817 3.54057 18.7451C2.704 17.9084 2.28571 16.8981 2.28571 15.7143V6.17372C1.61905 5.9261 1.07143 5.5301 0.642857 4.98571C0.214286 4.44133 0 3.82829 0 3.14657C0 2.27248 0.305429 1.52952 0.916286 0.917714C1.52714 0.305905 2.26886 0 3.14143 0C4.01419 0 4.75638 0.305905 5.368 0.917714C5.97981 1.52952 6.28571 2.27248 6.28571 3.14657C6.28571 3.82829 6.07143 4.44133 5.64286 4.98571C5.21429 5.5301 4.66667 5.9261 4 6.17372V15.7143C4 16.4215 4.252 17.0269 4.756 17.5303C5.26 18.0339 5.86581 18.2857 6.57343 18.2857C7.28124 18.2857 7.88648 18.0339 8.38914 17.5303C8.89162 17.0269 9.14286 16.4215 9.14286 15.7143V4.28571C9.14286 3.1019 9.56114 2.09162 10.3977 1.25486C11.2345 0.418285 12.2448 0 13.4286 0C14.6124 0 15.6227 0.418285 16.4594 1.25486C17.296 2.09162 17.7143 3.1019 17.7143 4.28571V13.8263C18.381 14.0739 18.9286 14.4699 19.3571 15.0143C19.7857 15.5587 20 16.1717 20 16.8534C20 17.7275 19.6946 18.4705 19.0837 19.0823C18.4729 19.6941 17.7311 20 16.8586 20C15.9858 20 15.2436 19.6941 14.632 19.0823C14.0202 18.4705 13.7143 17.7275 13.7143 16.8534C13.7143 16.1717 13.9286 15.5539 14.3571 15C14.7857 14.4461 15.3333 14.0549 16 13.8263V4.28571C16 3.57848 15.748 2.97314 15.244 2.46971C14.74 1.9661 14.1342 1.71429 13.4266 1.71429C12.7188 1.71429 12.1135 1.9661 11.6109 2.46971C11.1084 2.97314 10.8571 3.57848 10.8571 4.28571V15.7143C10.8571 16.8981 10.4389 17.9084 9.60229 18.7451C8.76552 19.5817 7.75524 20 6.57143 20ZM3.14286 4.57143C3.54 4.57143 3.87733 4.43257 4.15486 4.15486C4.43257 3.87733 4.57143 3.54 4.57143 3.14286C4.57143 2.74571 4.43257 2.40838 4.15486 2.13086C3.87733 1.85314 3.54 1.71429 3.14286 1.71429C2.74571 1.71429 2.40838 1.85314 2.13086 2.13086C1.85314 2.40838 1.71429 2.74571 1.71429 3.14286C1.71429 3.54 1.85314 3.87733 2.13086 4.15486C2.40838 4.43257 2.74571 4.57143 3.14286 4.57143ZM16.8571 18.2857C17.2543 18.2857 17.5916 18.1469 17.8691 17.8691C18.1469 17.5916 18.2857 17.2543 18.2857 16.8571C18.2857 16.46 18.1469 16.1227 17.8691 15.8451C17.5916 15.5674 17.2543 15.4286 16.8571 15.4286C16.46 15.4286 16.1227 15.5674 15.8451 15.8451C15.5674 16.1227 15.4286 16.46 15.4286 16.8571C15.4286 17.2543 15.5674 17.5916 15.8451 17.8691C16.1227 18.1469 16.46 18.2857 16.8571 18.2857Z"
+                            fill="currentColor" />
+                    </svg>
+                </div>
+                <p class="actionButtonLabel m-0 text-body">Pe ruta</p>
+            </a>
+        </div>
+        <div class="flex-grow-1 bg-white rounded-4 shadow-lg">
+            <form id="search-form" method="post" name="display" action="/index.php"
+                onsubmit="sendHiddenForm(); return false;">
+                <input type="hidden" id="locationReqAction" name="req_action" value="">
+                <input type="hidden" id="locationReqExpires" name="req_expires" value="">
+                <input type="hidden" id="locationReqNonce" name="req_nonce" value="">
+                <input type="hidden" id="locationReqToken" name="req_token" value="">
+                <div class="input-group">
+                    <input type="text" name="nume_locatie" id="nume_locatie" placeholder="Introduceti locatia"
+                        class="form-control text-capitalize border border-0 rounded-4 ps-3 pe-0">
+                    <button type="button" id="searchButton" class="btn bg-white rounded-4"
+                        style="width: 48px; height: 48px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px"
+                            fill="#303030">
+                            <path
+                                d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="ms-2">
+            <a class="actionButtonLink link-underline link-underline-opacity-0 text-body" href="/raza.php">
+                <div class="actionButtonSquare bg-white rounded-4 shadow-lg d-flex align-items-center justify-content-center">
+                    <svg width="20px" height="20px" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M11.2367 20L8.0235 11.9906L0.0234429 8.75044L0 7.51231L20 0L12.4731 20H11.2367ZM11.8173 16.5441L16.89 3.11362L3.45187 8.16886L9.41911 10.5698L11.8173 16.5441Z"
+                            fill="currentColor" />
+                    </svg>
+                </div>
+                <p class="actionButtonLabel m-0 text-body">In jur</p>
+            </a>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+
+    <div class="filtreButton d-flex flex-column align-items-center">
+        <div class="actionButtonSquare bg-white rounded-4 shadow-lg d-flex align-items-center justify-content-center"
+            id="filtreDiv">
+            <svg width="19px" height="20px" viewBox="0 0 19 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M8.69567 20C8.36709 20 8.09223 19.8871 7.87107 19.6613C7.6497 19.4358 7.53901 19.1554 7.53901 18.8203V11.1027L0.220602 1.62067C-0.0308407 1.27867 -0.0673371 0.923111 0.111113 0.554C0.289781 0.184667 0.591119 0 1.01513 0H17.9849C18.4089 0 18.7102 0.184667 18.8889 0.554C19.0673 0.923111 19.0308 1.27867 18.7794 1.62067L11.461 11.1027V18.8203C11.461 19.1554 11.3503 19.4358 11.1289 19.6613C10.9078 19.8871 10.6329 20 10.3043 20H8.69567ZM9.5 10.4L15.9713 2H3.02874L9.5 10.4Z"
+                    fill="currentColor" />
+            </svg>
+        </div>
+        <p class="actionButtonLabel m-0 text-body">Filtre</p>
+    </div>
+    <div class="resultsButton d-flex flex-column align-items-center" id="resultsDiv">
+        <div class="actionButtonSquare bg-white rounded-4 shadow-lg d-flex align-items-center justify-content-center">
+            <svg width="20px" height="11px" viewBox="0 0 20 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M4.50235 1.90392V0.0705833H20V1.90392H4.50235ZM4.50235 6.41667V4.58333H20V6.41667H4.50235ZM4.50235 10.9294V9.09608H20V10.9294H4.50235ZM0.950294 1.9745C0.681078 1.9745 0.455392 1.87876 0.273235 1.68728C0.0910782 1.4958 0 1.25848 0 0.975333C0 0.699111 0.0910782 0.4675 0.273235 0.2805C0.455392 0.0934998 0.681078 0 0.950294 0C1.21951 0 1.4452 0.0934998 1.62735 0.2805C1.80951 0.4675 1.90059 0.699111 1.90059 0.975333C1.90059 1.25848 1.80951 1.4958 1.62735 1.68728C1.4452 1.87876 1.21951 1.9745 0.950294 1.9745ZM0.950294 6.47533C0.681078 6.47533 0.455392 6.38183 0.273235 6.19483C0.0910782 6.00804 0 5.77643 0 5.5C0 5.2085 0.0910782 4.96915 0.273235 4.78194C0.455392 4.59474 0.681078 4.50114 0.950294 4.50114C1.21951 4.50114 1.4452 4.59474 1.62735 4.78194C1.80951 4.96915 1.90059 5.2085 1.90059 5.5C1.90059 5.77643 1.80951 6.00804 1.62735 6.19483C1.4452 6.38183 1.21951 6.47533 0.950294 6.47533ZM0.950294 11C0.681078 11 0.455392 10.9043 0.273235 10.7128C0.0910782 10.5213 0 10.2841 0 10.0011C0 9.72471 0.0910782 9.493 0.273235 9.306C0.455392 9.119 0.681078 9.0255 0.950294 9.0255C1.21951 9.0255 1.4452 9.119 1.62735 9.306C1.80951 9.493 1.90059 9.72471 1.90059 10.0011C1.90059 10.2841 1.80951 10.5213 1.62735 10.7128C1.4452 10.9043 1.21951 11 0.950294 11Z"
+                    fill="currentColor" />
+            </svg>
+        </div>
+        <p class="actionButtonLabel m-0 text-body">Lista</p>
+    </div>
+
+        
+    <div class="overlay-results bg-white rounded-top-5 shadow-lg hidden"
+        id="resultsOverlay">
+        <div id="resultsDragHandle">
+            <div class="overlay-drag-handle" aria-hidden="true"></div>
+        </div>
+        <div class="px-2 pb-5" id="resultsContainer">
+        <div id="reclama" class="col m-0 ps-1 pe-1" style="cursor: pointer;">    <a class="d-block text-decoration-none text-body" href="https://revolut.com/referral/?referral-code=daniele4j!DEC1-26-AR-H4&amp;geo-redirect" target="_blank" rel="noopener sponsored nofollow">        <div class="card border-0 border-bottom rounded-0">            <div class="card-body p-0 pb-2 d-flex">                <div class="d-flex align-items-center justify-content-center">                    <h3 class="pret m-0"><strong>0.00</strong></h3>                    <img class="ms-2 me-2" width="25" src="ads/icon_revolut.png" alt="Revolut" title="Revolut">                </div>                <div class="flex-grow-1">                    <span class="">Revolut</span>                    <span class="lh-1">Card gratuit</span>                    <span class="small text-muted d-block">Fa-ti acum Revolut si ai zero comisioane si retrageri gratuite de la orice ATM din lume</span>                </div>            </div>        </div>    </a></div>        <!-- <div id="reclama" class="col m-0 mb-1 mt-3">
+            <div class="card">
+                <ins class="adsbygoogle" style="display:block" data-ad-format="fluid"
+                    data-ad-layout-key="-hs-9+1l-5f+85" data-ad-client="ca-pub-8552136040289550"
+                    data-ad-slot="7788602054"></ins>
+                <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+        </div> -->
+        <div class="row row-cols-1 row-cols-md-1 mb-3">
+            <script>document.getElementById('nume_locatie').value = 'Bucuresti';</script><div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Barbu Vacarescu, nr. 78, Sect 2, 20282</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Virtutii nr. 27, Sect 6, 60783</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Straulesti, Sect 1 69A, 013337</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Antiaeriana, nr. 2A, Sect 5, 51015</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Mihai Bravu, nr. 566, Sect 3, 30337</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Pipera- Str. Maguricea, Sect 1, 14252</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Alexandriei km. 6, nr. 166, Sect 5, 51543</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Calea Vitan nr. 49-55, Sect 3, 31282</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Oltenitei, nr. 253A, Sect 4, 41311</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Timisoara nr. 8C, Sect 6, 61328</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Tudor Vladimirescu nr. 64-78, Sect 5, 50883</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Tudor Arghezi, nr. 3A, Sect 2, 20941</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Nicolae Grigorescu nr. 34B, Sect 3, 30441</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Lucretiu Patrascanu nr. 2, Sect 3, 30507</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Mihai Bravu, nr. 321, Sect 3, 30312</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Fundeni nr. 217, Sect 2, 22317</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Calea Ferentari nr. 65-75, Sect 5, 51856</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Jiului, nr. 10A, Sect 1, 13219</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul. Brancoveanu, nr. 110A, Sect 4, 41454</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Toporasi nr. 1B, Sect 5, 50341</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Av. Lt. Caranda Gh. Nr. 5, Sect 6, 60133</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul. Iuliu Maniu, nr. 486, Sect 6, 61127</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bdul Brancoveanu, Sect 4, 41451</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Spl. Independentei, nr. 191, Sect 6, 50099</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Salaj, nr. 124, Sect 5, 51901</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Pantelimon, nr. 454, Sect 2, 21666</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Spl. Independentei, nr. 26, Sect 5, 50082</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Soseaua Virtutii, nr.48, Sector 6 48, 060786</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Veniamin Costache nr. 3A, Sect 4, 40561</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Gheorghe Patrascu, nr. 2A, Sect 3, 30184</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Nicolae Grigorescu, nr. 51, Sect 3, 30445</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul. Mihail Kogalniceanu, nr. 62A, Sect 1, 50108</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Mihai Eminescu, nr. 85, Sect 2, 20072</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Brasov nr. 23, Sect 6, 61444</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Calea Dorobantilor, nr. 180, Sect 1, 10583</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Mantuleasa nr. 35, Sect 2, 23961</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Alexandru Ioan Cuza, nr. 96, Sect 1, 11057</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Dr. Herescu Petre, nr. 2A, Sect 5, 50587</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Bucuresti-Ploiesti, nr. 2, Sect 1, 13691</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. 11 iunie, nr. 10, Sect 4, 40172</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Sibiu, nr. 5A, Sect 6, 61533</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul. Constantin Brancoveanu, nr. 97A, Sect 4, 41441</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">DN1, str. Aeroport Baneasa, sector 1</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Huedin, nr. 37, sector 4</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">bd. Camil Ressu, nr. 62F, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Alexandriei, nr. 199, sector 5</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Lemnisorului, nr. 1B-1D, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Calea Rahovei, nr. 234, sector 5</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Alunisului, nr. 39, sector 4</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Mihai Bravu, nr. 472 - 474, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">bd. Liviu Rebreanu, nr. 30C-30D, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Coralilor, sector 1</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Turnu Magurele, nr. 26-28, sector 4</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Splai Unirii, nr. 633-637, sector 4</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Virtutii, nr. 6, sector 6</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Soseaua Chitila, nr. 1, sector 1</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Orhideelor, nr. 4, sector 6</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Poligrafiei, nr. 79, sector 1</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Odoarei, nr. 5-7, sector 5</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Dna Ghica, nr. 2, sector 2</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Lujerului, sector 6</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Fundeni, nr. 23A, sector 2</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Mihai Bravu, nr. 551-555, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">bd. Tudor Vladimirescu, nr. 50 - 58, sector 5</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Luica, sector 5</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">bd. Preciziei, nr. 34, sector 6</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. 1 Decembrie 1918, nr. 138, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Pipera, nr. 37 - 41, sector 1</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">bd. Timisoara, nr. 18</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Prelungirea Ghencea, sector 6</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Calea Vitan int.Barzesti, sector 4</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">sos. Centura, Tunari</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str. Splai Unirii, nr. 164, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Lukoil.svg" alt="Lukoil" title="Lukoil">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Lukoil</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Berceni nr. 104s, sector 4</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.77</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Petrom.svg" alt="Petrom" title="Petrom">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Petrom</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Soseaua Oltenitei, nr.264-268, 041335</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.81</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Iuliu Maniu, Nr. 194, Sector 6, 61125</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.81</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Mariuca nr. 67, sect. 4, 42031</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Fundeni, Nr. 21-25, Sector 2</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bd. Timisoarei 60B, Sect 6, 061333</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">soseaua Chitilei 128A, sector 1</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str.Vasile Milea 5, Sect 6, 061341</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Gazelei 18-20, Sect 4, 040514</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos Oltenitei 2, Sect 4, 041312</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos.Alexandriei 120-122, Sect 5, 051542</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Calea Rahovei 266 A, 050912</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Soseaua Berceni 8, Sect 4, 041914</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Colentina 446, Sect.2, 021197</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Alexandru Serbanescu, Sector 1, 014286</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos.Pantelimon/Pierre de Coubertin, Sect 2, 021901</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Maica Domnului 1, 023721</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Valea Oltului nr.93-99</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Viilor 67</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Calea Vacaresti, Nr. 132 - 134, Sector 4, 31013</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Decebal, Nr. 23, Sector 3, 30964</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Soseaua Oltenitei, Nr. 83 A, Sector 4, 41302</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Soseaua Colentina, Nr. 258 - 260, Sector 2, 21191</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul. Nicolae Grigorescu, nr. 2, Sect 3, 30451</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Iuliu Maniu, nr. 390-400, Sect 6, 61127</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Chitilei km 9,7 nr. 228A, Sect 1, 12406</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Giurgiului 293A, 040667</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Bucurestii Noi 141-143, Sect 1, 012358</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Grivitei 183, Sect 1, 010751</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bd. Corneliu Coposu 12, Sect 3, 030606</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Mihai Bravu 396</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Virtutii 42-48</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Pipera - Tunari 1A</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Pantelimon 448A</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Mihai Bravu 473-483</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bd. Ghencea 154</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bd. Bucurestii Noi 48</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Zetarilor 33, Sector 5</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">str.Odai, nr.147A, 013603</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Giurgiului, nr. 162B, Sector 4</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Rompetrol.svg" alt="Rompetrol" title="Rompetrol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Rompetrol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Luica 4D</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/OMV.svg" alt="OMV" title="OMV">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">OMV</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Mihai Bravu nr. 485-489, Sect 3, 30335</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Strada Nicolae Caramfil, Nr. 76 - 80, Sector 1, 14146</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Ion Mihalache, Nr. 176, Sector 1, 11181</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Strada Barbu Vacarescu, Nr. 164B, Sector 2, 20285</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Calea 13 Sept. Nr. 293-297, Sect.5, 50722</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-dul Iuliu Maniu, Nr 8, Sector 6, 61073</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Virtutii nr. 22A, sect. 6, 60787</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Strada Progresului, Nr. 154, Sector 5, 50693</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Postavarului nr. 24., 32425</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Bucuresti-Ploiesti nr. 127C.,  13686</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str.  Iuliu Maniu nr. 15B., 61075</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Ramnicu Valcea  nr.12.,  31807</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Odai nr.425.-431, sector 1, 13606</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bd. Th Pallady nr. 117 – 199, 30972</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Turnu Magurele  nr.110.-112., 41712</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Fundeni nr. 161., 22315</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos. Colentina nr. 374E, 21192</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos Chitilei nr 242c , sect 1, 12407</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str.Barbu Vacarescu nr.62-72, sect.2, 20282</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Calea Giulesti nr.39/Pod Grant, sect.6, 60253</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bdul Iuliu Maniu nr.205-215 sect.6, 61099</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str.Lujerului fn.,sect.6, 61132</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Calea 13 Septembrie 204-206A, sect. 5, 50734</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Valea Cascadelor nr 26, Sector 6, 61515</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Bd. Corneliu Coposu nr. 14, 30606</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">B-ul Theodor Pallady nr 66,Sect. 3, 32266</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str serg.Ion Iriceanu nr 25-53, sect 4, 42071</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Sos Giurgiului nr.200, sect.4, 40684</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Chiscani nr.1, sect.1, 12241</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>9.83</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Mol.svg" alt="Mol" title="Mol">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Mol</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Dinicu Golescu nr 29 sect. 1, 10865</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>10.28</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Socar.svg" alt="Socar" title="Socar">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Socar</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block">Str. Vasile Lascar, nr. 141A</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>10.29</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Socar.svg" alt="Socar" title="Socar">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Socar</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block"> Bd. Theodor Pallady, nr. 50, sector 3</span>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="rezultat col m-0 ps-3 pe-3">
+    <div class="card border-0 border-bottom rounded-0">
+        <div class="card-body p-0 pt-2 pb-2 d-flex">
+            <div class="d-flex align-items-center justify-content-center">
+              <h3 class="pret m-0"><strong>10.29</strong></h3>
+              <img class="ms-2 me-2" width="25" src="imagini/Socar.svg" alt="Socar" title="Socar">
+            </div>
+            <div class="flex-grow-1">
+              <span class="">Socar</span>              <span class="lh-1">Bucuresti</span>
+              <span class="text-muted small d-block"> Bd. Basarabia, nr. 103, sector 2</span>
+          </div>
+        </div>
+    </div>
+</div>
+<script>window.openResultsOverlayOnLoad = true;</script>        </div>
+        </div>
+    </div>
+
+    <div class="large-banner-main-page" style="position: absolute; left: 50%; transform: translateX(-50%); bottom: 68px;">    <ins class="adsbygoogle" style="display:inline-block;width:300px;height:100px"        data-ad-client="ca-pub-8552136040289550" data-ad-slot="4992016359"></ins>    <script>    (adsbygoogle = window.adsbygoogle || []).push({});    </script></div>
+    <script src="js/sheet-controller.js"></script>
+    <div class="overlay-filtre bg-white rounded-top-5 shadow overflow-y-auto hidden" id="filtreOverlay">
+
+    <div id="filtreDragHandle">
+
+        <div class="overlay-drag-handle" aria-hidden="true"></div>
+
+    </div>
+
+    <form id="filtreForm">
+
+        <div class="px-3" id="filtersContainer">
+
+            <div class="m-0">
+
+                <h6 class="m-0">Tip carburant</h6>
+
+                <div class="p-1 pb-0">
+
+                    <input type="radio" class="btn-check chip" name="carburant" id="Benzina_Regular" checked>
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="Benzina_Regular">Benzina</label>
+
+                    <input type="radio" class="btn-check chip" name="carburant" id="Motorina_Regular">
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="Motorina_Regular">Motorina</label>
+
+                    <input type="radio" class="btn-check chip" name="carburant" id="GPL">
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="GPL">GPL</label>
+
+                    <input type="radio" class="btn-check chip" name="carburant" id="Benzina_Premium">
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="Benzina_Premium">Benzina Superioara</label>
+
+                    <input type="radio" class="btn-check chip" name="carburant" id="Motorina_Premium">
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="Motorina_Premium">Motorina Superioara</label>
+
+                    <input type="radio" class="btn-check chip" name="carburant" id="AdBlue">
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="AdBlue">AdBlue</label>
+
+                    <input type="radio" class="btn-check chip" name="carburant" id="CNG">
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="CNG">CNG</label>
+
+                </div>
+
+            </div>
+
+
+
+            <hr class="my-2">
+
+
+
+            <div class="m-0 mt-1">
+
+                <h6 class="m-0">Retele preferate</h6>
+
+                <div class="p-1 pb-0">
+
+                    <p class="m-1">Benzinarii cu preturi</p>
+
+                    <input type="checkbox" class="btn-check chip" name="retea" id="Gazprom" checked><label class="btn btn-sm rounded m-1 ms-0" for="Gazprom">Gazprom</label><input type="checkbox" class="btn-check chip" name="retea" id="Lukoil" checked><label class="btn btn-sm rounded m-1 ms-0" for="Lukoil">Lukoil</label><input type="checkbox" class="btn-check chip" name="retea" id="Mol" checked><label class="btn btn-sm rounded m-1 ms-0" for="Mol">Mol</label><input type="checkbox" class="btn-check chip" name="retea" id="OMV" checked><label class="btn btn-sm rounded m-1 ms-0" for="OMV">OMV</label><input type="checkbox" class="btn-check chip" name="retea" id="Petrom" checked><label class="btn btn-sm rounded m-1 ms-0" for="Petrom">Petrom</label><input type="checkbox" class="btn-check chip" name="retea" id="Rompetrol" checked><label class="btn btn-sm rounded m-1 ms-0" for="Rompetrol">Rompetrol</label><input type="checkbox" class="btn-check chip" name="retea" id="Socar" checked><label class="btn btn-sm rounded m-1 ms-0" for="Socar">Socar</label><input type="checkbox" class="btn-check chip" name="retea" id="ALD" checked><label class="btn btn-sm rounded m-1 ms-0" for="ALD">ALD</label><input type="checkbox" class="btn-check chip" name="retea" id="BLKOil" checked><label class="btn btn-sm rounded m-1 ms-0" for="BLKOil">BLKOil</label><input type="checkbox" class="btn-check chip" name="retea" id="CellyRo" checked><label class="btn btn-sm rounded m-1 ms-0" for="CellyRo">CellyRo</label><input type="checkbox" class="btn-check chip" name="retea" id="Dacma" checked><label class="btn btn-sm rounded m-1 ms-0" for="Dacma">Dacma</label><input type="checkbox" class="btn-check chip" name="retea" id="DHR" checked><label class="btn btn-sm rounded m-1 ms-0" for="DHR">DHR</label><input type="checkbox" class="btn-check chip" name="retea" id="FuelOne" checked><label class="btn btn-sm rounded m-1 ms-0" for="FuelOne">FuelOne</label><input type="checkbox" class="btn-check chip" name="retea" id="Metropoli" checked><label class="btn btn-sm rounded m-1 ms-0" for="Metropoli">Metropoli</label><input type="checkbox" class="btn-check chip" name="retea" id="Ozana" checked><label class="btn btn-sm rounded m-1 ms-0" for="Ozana">Ozana</label><input type="checkbox" class="btn-check chip" name="retea" id="Petrolium" checked><label class="btn btn-sm rounded m-1 ms-0" for="Petrolium">Petrolium</label><input type="checkbox" class="btn-check chip" name="retea" id="Petromar" checked><label class="btn btn-sm rounded m-1 ms-0" for="Petromar">Petromar</label><input type="checkbox" class="btn-check chip" name="retea" id="RST" checked><label class="btn btn-sm rounded m-1 ms-0" for="RST">RST</label><input type="checkbox" class="btn-check chip" name="retea" id="TEAutohof" checked><label class="btn btn-sm rounded m-1 ms-0" for="TEAutohof">TEAutohof</label><input type="checkbox" class="btn-check chip" name="retea" id="VhExtraOil" checked><label class="btn btn-sm rounded m-1 ms-0" for="VhExtraOil">VhExtraOil</label>                    <p class="m-1">Benzinarii fara preturi</p>
+
+                    <input type="checkbox" class="btn-check chip" name="retea" id="AS24"><label class="btn btn-sm rounded m-1 ms-0" for="AS24">AS24</label><input type="checkbox" class="btn-check chip" name="retea" id="Baril"><label class="btn btn-sm rounded m-1 ms-0" for="Baril">Baril</label><input type="checkbox" class="btn-check chip" name="retea" id="Carbogaz"><label class="btn btn-sm rounded m-1 ms-0" for="Carbogaz">Carbogaz</label><input type="checkbox" class="btn-check chip" name="retea" id="CondorOil"><label class="btn btn-sm rounded m-1 ms-0" for="CondorOil">CondorOil</label><input type="checkbox" class="btn-check chip" name="retea" id="Cristal"><label class="btn btn-sm rounded m-1 ms-0" for="Cristal">Cristal</label><input type="checkbox" class="btn-check chip" name="retea" id="DriveGas"><label class="btn btn-sm rounded m-1 ms-0" for="DriveGas">DriveGas</label><input type="checkbox" class="btn-check chip" name="retea" id="Ecombustibil"><label class="btn btn-sm rounded m-1 ms-0" for="Ecombustibil">Ecombustibil</label><input type="checkbox" class="btn-check chip" name="retea" id="Eldomir"><label class="btn btn-sm rounded m-1 ms-0" for="Eldomir">Eldomir</label><input type="checkbox" class="btn-check chip" name="retea" id="ETU"><label class="btn btn-sm rounded m-1 ms-0" for="ETU">ETU</label><input type="checkbox" class="btn-check chip" name="retea" id="Eurogenetic"><label class="btn btn-sm rounded m-1 ms-0" for="Eurogenetic">Eurogenetic</label><input type="checkbox" class="btn-check chip" name="retea" id="Flaga"><label class="btn btn-sm rounded m-1 ms-0" for="Flaga">Flaga</label><input type="checkbox" class="btn-check chip" name="retea" id="FloreaOil"><label class="btn btn-sm rounded m-1 ms-0" for="FloreaOil">FloreaOil</label><input type="checkbox" class="btn-check chip" name="retea" id="MOil"><label class="btn btn-sm rounded m-1 ms-0" for="MOil">MOil</label><input type="checkbox" class="btn-check chip" name="retea" id="Octano"><label class="btn btn-sm rounded m-1 ms-0" for="Octano">Octano</label><input type="checkbox" class="btn-check chip" name="retea" id="OscarDrive"><label class="btn btn-sm rounded m-1 ms-0" for="OscarDrive">OscarDrive</label><input type="checkbox" class="btn-check chip" name="retea" id="PartenerRompetrol"><label class="btn btn-sm rounded m-1 ms-0" for="PartenerRompetrol">PartenerRompetrol</label><input type="checkbox" class="btn-check chip" name="retea" id="PetrolEuroTehnic"><label class="btn btn-sm rounded m-1 ms-0" for="PetrolEuroTehnic">PetrolEuroTehnic</label><input type="checkbox" class="btn-check chip" name="retea" id="RBCGas"><label class="btn btn-sm rounded m-1 ms-0" for="RBCGas">RBCGas</label><input type="checkbox" class="btn-check chip" name="retea" id="RO"><label class="btn btn-sm rounded m-1 ms-0" for="RO">RO</label><input type="checkbox" class="btn-check chip" name="retea" id="RompetrolExpres"><label class="btn btn-sm rounded m-1 ms-0" for="RompetrolExpres">RompetrolExpres</label><input type="checkbox" class="btn-check chip" name="retea" id="RompetrolGas"><label class="btn btn-sm rounded m-1 ms-0" for="RompetrolGas">RompetrolGas</label><input type="checkbox" class="btn-check chip" name="retea" id="SmartPlus"><label class="btn btn-sm rounded m-1 ms-0" for="SmartPlus">SmartPlus</label><input type="checkbox" class="btn-check chip" name="retea" id="TSV"><label class="btn btn-sm rounded m-1 ms-0" for="TSV">TSV</label>                </div>
+
+            </div>
+
+
+
+            <hr class="my-2">
+
+
+
+            <div class="m-0 mt-1">
+
+                <h6 class="m-0">Tip locatie</h6>
+
+                <div class="p-1 pb-0">
+
+                    <input type="radio" class="btn-check chip" name="locatie" id="Oras" checked>
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="Oras">Localitate</label>
+
+                    <input type="radio" class="btn-check chip" name="locatie" id="Judet">
+
+                    <label class="btn btn-sm rounded m-1 ms-0" for="Judet">Judet</label>
+
+                </div>
+
+            </div>
+
+
+
+            <hr class="my-2">
+
+
+
+            <div class="m-0 mt-1">
+
+                <h6 class="m-0">In jurul meu</h6>
+
+                <div class="p-1 pb-2">
+
+                    <label for="distanta" class="form-label mb-0">Pe o raza de <span id="rangeValue">5</span> km</label>
+
+                    <input type="range" class="form-range" min="1" max="50" step="1" id="distanta" value="5"
+
+                        oninput="updateRangeValue(this.value)">
+
+                    <script>
+
+                    function updateRangeValue(value) {
+
+                        document.getElementById('rangeValue').innerText = value;
+
+                    }
+
+                    </script>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="mt-1 px-3" id="filtreBottomContainer">
+
+            <button type="button" class="btn btn-outline-primary rounded-5" id="closeFiltreButton">Renunta</button>
+
+            <button type="submit" class="btn btn-primary bg-primary border-primary rounded-5">Salveaza</button>
+
+        </div>
+
+    </form>
+
+</div>    <script src="js/popup-sheets.js"></script>
+    <script src="js/form-post-utils.js"></script>
+    <script src="js/station-results-map.js"></script>
+
+    <script>
+    const locationTokenPayload = {"action":"location_ro","expires":1797375305,"nonce":"28f63dab2ced42023637910f","token":"ca891928e645dba28b2b397ef9c51feea349baba6295d03dbb40f5d2482559a1"};
+    const locationReqActionInput = document.getElementById('locationReqAction');
+    const locationReqExpiresInput = document.getElementById('locationReqExpires');
+    const locationReqNonceInput = document.getElementById('locationReqNonce');
+    const locationReqTokenInput = document.getElementById('locationReqToken');
+
+    if (locationReqActionInput) locationReqActionInput.value = locationTokenPayload.action || '';
+    if (locationReqExpiresInput) locationReqExpiresInput.value = locationTokenPayload.expires || '';
+    if (locationReqNonceInput) locationReqNonceInput.value = locationTokenPayload.nonce || '';
+    if (locationReqTokenInput) locationReqTokenInput.value = locationTokenPayload.token || '';
+
+    const submitLocationSearch = FormPostUtils.createSubmitController({
+        action: 'index.php',
+        checkedSelector: 'input[name="retea"]:checked',
+        checkedFieldName: 'retele[]',
+        getContext: () => ({
+            carburantOption: document.querySelector('input[name="carburant"]:checked'),
+            locatieOption: document.querySelector('input[name="locatie"]:checked'),
+            inputLocatie: document.getElementById('nume_locatie').value,
+            reqAction: locationReqActionInput ? locationReqActionInput.value : '',
+            reqExpires: locationReqExpiresInput ? locationReqExpiresInput.value : '',
+            reqNonce: locationReqNonceInput ? locationReqNonceInput.value : '',
+            reqToken: locationReqTokenInput ? locationReqTokenInput.value : ''
+        }),
+        getFields: ({ carburantOption, locatieOption, inputLocatie, reqAction, reqExpires, reqNonce, reqToken }) => {
+            return {
+                carburant: carburantOption ? carburantOption.id : '',
+                locatie: locatieOption ? locatieOption.id : '',
+                nume_locatie: inputLocatie,
+                req_action: reqAction,
+                req_expires: reqExpires,
+                req_nonce: reqNonce,
+                req_token: reqToken
+            };
+        }
+    });
+
+    function sendHiddenForm() {
+        submitLocationSearch();
+    }
+
+    FormPostUtils.bindClickById('searchButton', sendHiddenForm);
+    </script>
+
+    <script>
+    var map = initOSMap();
+    var searchString = "Bucuresti";
+    if (searchString) {
+        document.getElementById("nume_locatie").setAttribute("value", searchString);
+    }
+    const CARBURANT_LABELS = {
+        Benzina_Regular: 'Benzina',
+        Benzina_Premium: 'Benzina Superioara',
+        Motorina_Regular: 'Motorina',
+        Motorina_Premium: 'Motorina Superioara',
+        GPL: 'GPL',
+        AdBlue: 'AdBlue',
+        CNG: 'CNG'
+    };
+
+    var rezultate = JSON.parse('[["Petrom",44.45976,26.10695,"Bucuresti","str. Barbu Vacarescu, nr. 78, Sect 2, 20282",9.77],["Petrom",44.44392,26.03607,"Bucuresti","Sos. Virtutii nr. 27, Sect 6, 60783",9.77],["Petrom",44.49395,26.06303,"Bucuresti","Sos. Straulesti, Sect 1 69A, 013337",9.77],["Petrom",44.41777,26.05813,"Bucuresti","Str. Antiaeriana, nr. 2A, Sect 5, 51015",9.77],["Petrom",44.41154,26.12555,"Bucuresti","Sos. Mihai Bravu, nr. 566, Sect 3, 30337",9.77],["Petrom",44.47959,26.09883,"Bucuresti","Sos. Pipera- Str. Maguricea, Sect 1, 14252",9.77],["Petrom",44.39766,26.04258,"Bucuresti","Sos. Alexandriei km. 6, nr. 166, Sect 5, 51543",9.77],["Petrom",44.42079,26.12573,"Bucuresti","Calea Vitan nr. 49-55, Sect 3, 31282",9.77],["Petrom",44.3833,26.14748,"Bucuresti","Sos. Oltenitei, nr. 253A, Sect 4, 41311",9.77],["Petrom",44.42854,26.04608,"Bucuresti","B-dul Timisoara nr. 8C, Sect 6, 61328",9.77],["Petrom",44.42102,26.07473,"Bucuresti","B-dul Tudor Vladimirescu nr. 64-78, Sect 5, 50883",9.77],["Petrom",44.4372,26.10484,"Bucuresti","Str. Tudor Arghezi, nr. 3A, Sect 2, 20941",9.77],["Petrom",44.4143,26.16378,"Bucuresti","B-dul Nicolae Grigorescu nr. 34B, Sect 3, 30441",9.77],["Petrom",44.43654,26.16919,"Bucuresti","Str. Lucretiu Patrascanu nr. 2, Sect 3, 30507",9.77],["Petrom",44.41657,26.13517,"Bucuresti","Sos. Mihai Bravu, nr. 321, Sect 3, 30312",9.77],["Petrom",44.46624,26.1475,"Bucuresti","Sos. Fundeni nr. 217, Sect 2, 22317",9.77],["Petrom",44.40774,26.07802,"Bucuresti","Calea Ferentari nr. 65-75, Sect 5, 51856",9.77],["Petrom",44.48371,26.0452,"Bucuresti","Str. Jiului, nr. 10A, Sect 1, 13219",9.77],["Petrom",44.38827,26.1101,"Bucuresti","B-dul. Brancoveanu, nr. 110A, Sect 4, 41454",9.77],["Petrom",44.38916,26.09179,"Bucuresti","Str. Toporasi nr. 1B, Sect 5, 50341",9.77],["Petrom",44.42633,26.05902,"Bucuresti","Str. Av. Lt. Caranda Gh. Nr. 5, Sect 6, 60133",9.77],["Petrom",44.43482,25.9884,"Bucuresti","B-dul. Iuliu Maniu, nr. 486, Sect 6, 61127",9.77],["Petrom",44.39142,26.1096,"Bucuresti","Bdul Brancoveanu, Sect 4, 41451",9.77],["Petrom",44.43838,26.06949,"Bucuresti","Spl. Independentei, nr. 191, Sect 6, 50099",9.77],["Petrom",44.40841,26.07621,"Bucuresti","Sos. Salaj, nr. 124, Sect 5, 51901",9.77],["Petrom",44.44099,26.19228,"Bucuresti","Sos. Pantelimon, nr. 454, Sect 2, 21666",9.77],["Petrom",44.43328,26.09273,"Bucuresti","Spl. Independentei, nr. 26, Sect 5, 50082",9.77],["Petrom",44.44272,26.03619,"Bucuresti","Soseaua Virtutii, nr.48, Sector 6 48, 060786",9.77],["Petrom",44.41177,26.09255,"Bucuresti","Str. Veniamin Costache nr. 3A, Sect 4, 40561",9.77],["Petrom",44.42847,26.14002,"Bucuresti","Str. Gheorghe Patrascu, nr. 2A, Sect 3, 30184",9.77],["Petrom",44.41471,26.16501,"Bucuresti","B-dul Nicolae Grigorescu, nr. 51, Sect 3, 30445",9.77],["Petrom",44.43465,26.08398,"Bucuresti","B-dul. Mihail Kogalniceanu, nr. 62A, Sect 1, 50108",9.77],["Petrom",44.44797,26.10743,"Bucuresti","Str. Mihai Eminescu, nr. 85, Sect 2, 20072",9.77],["Petrom",44.4191,26.03498,"Bucuresti","Str. Brasov nr. 23, Sect 6, 61444",9.77],["Petrom",44.45939,26.09507,"Bucuresti","Calea Dorobantilor, nr. 180, Sect 1, 10583",9.77],["Petrom",44.4371,26.11389,"Bucuresti","Str. Mantuleasa nr. 35, Sect 2, 23961",9.77],["Petrom",44.45173,26.07372,"Bucuresti","B-dul Alexandru Ioan Cuza, nr. 96, Sect 1, 11057",9.77],["Petrom",44.43097,26.07149,"Bucuresti","Str. Dr. Herescu Petre, nr. 2A, Sect 5, 50587",9.77],["Petrom",44.48775,26.07901,"Bucuresti","Sos. Bucuresti-Ploiesti, nr. 2, Sect 1, 13691",9.77],["Petrom",44.42394,26.09524,"Bucuresti","str. 11 iunie, nr. 10, Sect 4, 40172",9.77],["Petrom",44.42603,26.04762,"Bucuresti","Str. Sibiu, nr. 5A, Sect 6, 61533",9.77],["Petrom",44.39133,26.10948,"Bucuresti","B-dul. Constantin Brancoveanu, nr. 97A, Sect 4, 41441",9.77],["Lukoil",44.50331,26.08122,"Bucuresti","DN1, str. Aeroport Baneasa, sector 1",9.77],["Lukoil",44.384264,26.101596,"Bucuresti","str. Huedin, nr. 37, sector 4",9.77],["Lukoil",44.413302,26.156307,"Bucuresti","bd. Camil Ressu, nr. 62F, sector 3",9.77],["Lukoil",44.394759,26.035779,"Bucuresti","sos. Alexandriei, nr. 199, sector 5",9.77],["Lukoil",44.409412,26.17894,"Bucuresti","str. Lemnisorului, nr. 1B-1D, sector 3",9.77],["Lukoil",44.416615,26.079473,"Bucuresti","str. Calea Rahovei, nr. 234, sector 5",9.77],["Lukoil",44.394956,26.103698,"Bucuresti","str. Alunisului, nr. 39, sector 4",9.77],["Lukoil",44.414057,26.130472,"Bucuresti","sos. Mihai Bravu, nr. 472 - 474, sector 3",9.77],["Lukoil",44.423856,26.175045,"Bucuresti","bd. Liviu Rebreanu, nr. 30C-30D, sector 3",9.77],["Lukoil",44.494098,26.062805,"Bucuresti","str. Coralilor, sector 1",9.77],["Lukoil",44.375561,26.111518,"Bucuresti","str. Turnu Magurele, nr. 26-28, sector 4",9.77],["Lukoil",44.399249,26.161834,"Bucuresti","str. Splai Unirii, nr. 633-637, sector 4",9.77],["Lukoil",44.446293,26.0383,"Bucuresti","sos. Virtutii, nr. 6, sector 6",9.77],["Lukoil",44.476421,26.044904,"Bucuresti","str. Soseaua Chitila, nr. 1, sector 1",9.77],["Lukoil",44.446478,26.060514,"Bucuresti","sos. Orhideelor, nr. 4, sector 6",9.77],["Lukoil",44.48517,26.057622,"Bucuresti","str. Poligrafiei, nr. 79, sector 1",9.77],["Lukoil",44.417348,26.083184,"Bucuresti","str. Odoarei, nr. 5-7, sector 5",9.77],["Lukoil",44.46493,26.12748,"Bucuresti","str. Dna Ghica, nr. 2, sector 2",9.77],["Lukoil",44.431698,26.032737,"Bucuresti","str. Lujerului, sector 6",9.77],["Lukoil",44.448993,26.165314,"Bucuresti","sos. Fundeni, nr. 23A, sector 2",9.77],["Lukoil",44.407903,26.121849,"Bucuresti","sos. Mihai Bravu, nr. 551-555, sector 3",9.77],["Lukoil",44.42059,26.075518,"Bucuresti","bd. Tudor Vladimirescu, nr. 50 - 58, sector 5",9.77],["Lukoil",44.377766,26.098649,"Bucuresti","str. Luica, sector 5",9.77],["Lukoil",44.430647,25.975351,"Bucuresti","bd. Preciziei, nr. 34, sector 6",9.77],["Lukoil",44.415764,26.17417,"Bucuresti","str. 1 Decembrie 1918, nr. 138, sector 3",9.77],["Lukoil",44.480272,26.102115,"Bucuresti","sos. Pipera, nr. 37 - 41, sector 1",9.77],["Lukoil",44.42795,26.03798,"Bucuresti","bd. Timisoara, nr. 18",9.77],["Lukoil",44.411796,26.013726,"Bucuresti","str. Prelungirea Ghencea, sector 6",9.77],["Lukoil",44.386379,26.13949,"Bucuresti","str. Calea Vitan int.Barzesti, sector 4",9.77],["Lukoil",44.534099,26.14804,"Bucuresti","sos. Centura, Tunari",9.77],["Lukoil",44.409098,26.12164,"Bucuresti","str. Splai Unirii, nr. 164, sector 3",9.77],["Lukoil",44.35203,26.15567,"Bucuresti","Sos. Berceni nr. 104s, sector 4",9.77],["Petrom",44.38653,26.13862,"Bucuresti","Soseaua Oltenitei, nr.264-268, 041335",9.77],["Mol",44.43421,26.00827,"Bucuresti","B-dul Iuliu Maniu, Nr. 194, Sector 6, 61125",9.81],["Mol",44.38217,26.13304,"Bucuresti","Str. Mariuca nr. 67, sect. 4, 42031",9.81],["Rompetrol",44.447872,26.165751,"Bucuresti","Sos. Fundeni, Nr. 21-25, Sector 2",9.83],["OMV",44.42527,26.01369,"Bucuresti","Bd. Timisoarei 60B, Sect 6, 061333",9.83],["Rompetrol",44.482105,26.031473,"Bucuresti","soseaua Chitilei 128A, sector 1",9.83],["OMV",44.43838,26.05665,"Bucuresti","Str.Vasile Milea 5, Sect 6, 061341",9.83],["OMV",44.42023,26.08844,"Bucuresti","Str. Gazelei 18-20, Sect 4, 040514",9.83],["OMV",44.40239,26.09777,"Bucuresti","Sos Oltenitei 2, Sect 4, 041312",9.83],["OMV",44.40085,26.05079,"Bucuresti","Sos.Alexandriei 120-122, Sect 5, 051542",9.83],["OMV",44.41439,26.07554,"Bucuresti","Str. Calea Rahovei 266 A, 050912",9.83],["OMV",44.38993,26.12464,"Bucuresti","Soseaua Berceni 8, Sect 4, 041914",9.83],["OMV",44.47787,26.16408,"Bucuresti","Sos. Colentina 446, Sect.2, 021197",9.83],["OMV",44.49218,26.08754,"Bucuresti","Str. Alexandru Serbanescu, Sector 1, 014286",9.83],["OMV",44.44293,26.15091,"Bucuresti","Sos.Pantelimon\/Pierre de Coubertin, Sect 2, 021901",9.83],["OMV",44.45555,26.1208,"Bucuresti","Maica Domnului 1, 023721",9.83],["Rompetrol",44.416656,26.013475,"Bucuresti","Str. Valea Oltului nr.93-99",9.83],["Rompetrol",44.409725,26.090263,"Bucuresti","Sos. Viilor 67",9.83],["Mol",44.41569,26.11406,"Bucuresti","Calea Vacaresti, Nr. 132 - 134, Sector 4, 31013",9.83],["Mol",44.43136,26.13679,"Bucuresti","B-dul Decebal, Nr. 23, Sector 3, 30964",9.83],["Mol",44.39473,26.12006,"Bucuresti","Soseaua Oltenitei, Nr. 83 A, Sector 4, 41302",9.83],["Mol",44.46898,26.14463,"Bucuresti","Soseaua Colentina, Nr. 258 - 260, Sector 2, 21191",9.83],["OMV",44.43318,26.16017,"Bucuresti","B-dul. Nicolae Grigorescu, nr. 2, Sect 3, 30451",9.83],["OMV",44.43425,25.99546,"Bucuresti","B-dul Iuliu Maniu, nr. 390-400, Sect 6, 61127",9.83],["OMV",44.48835,26.01561,"Bucuresti","Sos. Chitilei km 9,7 nr. 228A, Sect 1, 12406",9.83],["OMV",44.37265,26.09031,"Bucuresti","Sos. Giurgiului 293A, 040667",9.83],["OMV",44.49434,26.03144,"Bucuresti","Str. Bucurestii Noi 141-143, Sect 1, 012358",9.83],["OMV",44.4469,26.07625,"Bucuresti","Str. Grivitei 183, Sect 1, 010751",9.83],["OMV",44.43135,26.11016,"Bucuresti","Bd. Corneliu Coposu 12, Sect 3, 030606",9.83],["Rompetrol",44.421467,26.136633,"Bucuresti","Sos. Mihai Bravu 396",9.83],["Rompetrol",44.442173,26.035986,"Bucuresti","Sos. Virtutii 42-48",9.83],["Rompetrol",44.49369,26.127434,"Bucuresti","Sos. Pipera - Tunari 1A",9.83],["Rompetrol",44.440407,26.188278,"Bucuresti","Sos. Pantelimon 448A",9.83],["Rompetrol",44.411434,26.127926,"Bucuresti","Sos. Mihai Bravu 473-483",9.83],["Rompetrol",44.414658,26.037781,"Bucuresti","Bd. Ghencea 154",9.83],["Rompetrol",44.480087,26.043722,"Bucuresti","Bd. Bucurestii Noi 48",9.83],["Rompetrol",44.380459,26.086309,"Bucuresti","Str. Zetarilor 33, Sector 5",9.83],["OMV",44.53129,26.05719,"Bucuresti","str.Odai, nr.147A, 013603",9.83],["Rompetrol",44.382061,26.091961,"Bucuresti","Sos. Giurgiului, nr. 162B, Sector 4",9.83],["Rompetrol",44.378391,26.092922,"Bucuresti","Str. Luica 4D",9.83],["OMV",44.4113,26.12737,"Bucuresti","Sos. Mihai Bravu nr. 485-489, Sect 3, 30335",9.83],["Mol",44.48688,26.09246,"Bucuresti","Strada Nicolae Caramfil, Nr. 76 - 80, Sector 1, 14146",9.83],["Mol",44.47186,26.0499,"Bucuresti","B-dul Ion Mihalache, Nr. 176, Sector 1, 11181",9.83],["Mol",44.46575,26.10901,"Bucuresti","Strada Barbu Vacarescu, Nr. 164B, Sector 2, 20285",9.83],["Mol",44.41806,26.0592,"Bucuresti","Calea 13 Sept. Nr. 293-297, Sect.5, 50722",9.83],["Mol",44.43461,26.04443,"Bucuresti","B-dul Iuliu Maniu, Nr 8, Sector 6, 61073",9.83],["Mol",44.44163,26.03582,"Bucuresti","Sos. Virtutii nr. 22A, sect. 6, 60787",9.83],["Mol",44.41462,26.07909,"Bucuresti","Strada Progresului, Nr. 154, Sector 5, 50693",9.83],["Mol",44.41678,26.16967,"Bucuresti","Sos. Postavarului nr. 24., 32425",9.83],["Mol",44.52797,26.07008,"Bucuresti","Sos. Bucuresti-Ploiesti nr. 127C.,  13686",9.83],["Mol",44.433863,26.041491,"Bucuresti","Str. \u00a0Iuliu Maniu nr. 15B., 61075",9.83],["Mol",44.41609,26.14051,"Bucuresti","Str. Ramnicu Valcea \u00a0nr.12., \u00a031807",9.83],["Mol",44.51564,26.0161,"Bucuresti","Sos. Odai nr.425.-431, sector 1, 13606",9.83],["Mol",44.40592,26.20909,"Bucuresti","Bd. Th Pallady nr. 117 \u2013 199, 30972",9.83],["Mol",44.37573,26.11884,"Bucuresti","Str. Turnu Magurele  nr.110.-112., 41712",9.83],["Mol",44.46332,26.15304,"Bucuresti","Sos. Fundeni nr. 161., 22315",9.83],["Mol",44.47218,26.15259,"Bucuresti","Sos. Colentina nr. 374E, 21192",9.83],["Mol",44.48573,26.022,"Bucuresti","Sos Chitilei nr 242c , sect 1, 12407",9.83],["Mol",44.4591,26.10684,"Bucuresti","Str.Barbu Vacarescu nr.62-72, sect.2, 20282",9.83],["Mol",44.454856,26.056516,"Bucuresti","Calea Giulesti nr.39\/Pod Grant, sect.6, 60253",9.83],["Mol",44.43448,25.98646,"Bucuresti","Bdul Iuliu Maniu nr.205-215 sect.6, 61099",9.83],["Mol",44.432059,26.033696,"Bucuresti","Str.Lujerului fn.,sect.6, 61132",9.83],["Mol",44.42079,26.06526,"Bucuresti","Calea 13 Septembrie 204-206A, sect. 5, 50734",9.83],["Mol",44.42681,26.00024,"Bucuresti","Str. Valea Cascadelor nr 26, Sector 6, 61515",9.83],["Mol",44.431693,26.110966,"Bucuresti","Bd. Corneliu Coposu nr. 14, 30606",9.83],["Mol",44.40509,26.20763,"Bucuresti","B-ul Theodor Pallady nr 66,Sect. 3, 32266",9.83],["Mol",44.38367,26.13832,"Bucuresti","Str serg.Ion Iriceanu nr 25-53, sect 4, 42071",9.83],["Mol",44.37711,26.090821,"Bucuresti","Sos Giurgiului nr.200, sect.4, 40684",9.83],["Mol",44.456336,26.06342,"Bucuresti","Str. Chiscani nr.1, sect.1, 12241",9.83],["Mol",44.44506,26.07476,"Bucuresti","Str. Dinicu Golescu nr 29 sect. 1, 10865",9.83],["Socar",44.447967,26.111433,"Bucuresti","Str. Vasile Lascar, nr. 141A",10.28],["Socar",44.4075057,26.1924741,"Bucuresti"," Bd. Theodor Pallady, nr. 50, sector 3",10.29],["Socar",44.43702,26.17094,"Bucuresti"," Bd. Basarabia, nr. 103, sector 2",10.29]]');
+    var tipCarburant = "Motorina_Regular";
+
+    renderStationResultsOnMap({
+        map: map,
+        results: rezultate || [],
+        fuelType: tipCarburant,
+        fuelLabels: CARBURANT_LABELS
+    });
+
+    window.onload = addRowHandlers('OSM');
+    </script>
+
+    <div class="footer-info-button" style="position: fixed; opacity: 0.7;">
+        <div class="text-center">
+            <div class="row footer-option-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 26 26" id="tooltip"
+                    data-bs-toggle="tooltip" data-bs-html="true" data-bs-custom-class="custom-tooltip" data-bs-title="
+                    Bine ati venit pe Peco Online, cel mai cuprinzator site de cautare de benzinarii din Romania! 
+                    <br>Descoperiti cele mai apropiate benzinarii, comparati preturile la combustibil si gasiti cele mai bune oferte din apropiere.
+                ">
+                    <path
+                        d="M 13 1.1875 C 6.476563 1.1875 1.1875 6.476563 1.1875 13 C 1.1875 19.523438 6.476563 24.8125 13 24.8125 C 19.523438 24.8125 24.8125 19.523438 24.8125 13 C 24.8125 6.476563 19.523438 1.1875 13 1.1875 Z M 15.460938 19.496094 C 14.851563 19.734375 14.367188 19.917969 14.003906 20.042969 C 13.640625 20.167969 13.222656 20.230469 12.742188 20.230469 C 12.007813 20.230469 11.433594 20.050781 11.023438 19.691406 C 10.617188 19.335938 10.414063 18.878906 10.414063 18.324219 C 10.414063 18.109375 10.429688 17.890625 10.460938 17.667969 C 10.488281 17.441406 10.539063 17.191406 10.605469 16.90625 L 11.367188 14.21875 C 11.433594 13.960938 11.492188 13.71875 11.539063 13.488281 C 11.585938 13.257813 11.605469 13.046875 11.605469 12.855469 C 11.605469 12.515625 11.535156 12.273438 11.394531 12.140625 C 11.25 12.003906 10.980469 11.9375 10.582031 11.9375 C 10.386719 11.9375 10.183594 11.96875 9.976563 12.027344 C 9.769531 12.089844 9.59375 12.148438 9.445313 12.203125 L 9.648438 11.375 C 10.144531 11.171875 10.621094 11 11.078125 10.855469 C 11.53125 10.710938 11.964844 10.636719 12.367188 10.636719 C 13.097656 10.636719 13.664063 10.816406 14.058594 11.167969 C 14.453125 11.519531 14.652344 11.980469 14.652344 12.542969 C 14.652344 12.660156 14.640625 12.867188 14.613281 13.160156 C 14.585938 13.453125 14.535156 13.722656 14.460938 13.972656 L 13.703125 16.652344 C 13.640625 16.867188 13.585938 17.113281 13.535156 17.386719 C 13.488281 17.660156 13.464844 17.871094 13.464844 18.011719 C 13.464844 18.367188 13.542969 18.613281 13.703125 18.742188 C 13.859375 18.871094 14.136719 18.933594 14.53125 18.933594 C 14.714844 18.933594 14.921875 18.902344 15.15625 18.839844 C 15.386719 18.773438 15.554688 18.71875 15.660156 18.667969 Z M 15.324219 8.617188 C 14.972656 8.945313 14.546875 9.109375 14.050781 9.109375 C 13.554688 9.109375 13.125 8.945313 12.769531 8.617188 C 12.414063 8.289063 12.238281 7.890625 12.238281 7.425781 C 12.238281 6.960938 12.417969 6.558594 12.769531 6.226563 C 13.125 5.894531 13.554688 5.730469 14.050781 5.730469 C 14.546875 5.730469 14.972656 5.894531 15.324219 6.226563 C 15.679688 6.558594 15.855469 6.960938 15.855469 7.425781 C 15.855469 7.890625 15.679688 8.289063 15.324219 8.617188 Z"
+                        fill="#FFFFFF"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="position-fixed" style="top: 4px; right: 2px;">
+        <div class="text-center">
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    RO
+                </a>
+                <ul class="dropdown-menu dropdown-menu-compact" aria-labelledby="languageDropdown" style="min-width: auto; width: auto;">
+                    <li><a class="dropdown-item" href="/index_en.php">EN</a></li>
+                    <li><a class="dropdown-item" href="/index_hu.php">HU</a></li>
+                    <li><a class="dropdown-item" href="/index.php">RO</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="position-fixed footer-options-group" style="bottom: 62px; right: 4px;">
+
+    <div class="text-center">
+
+        <div class="row footer-option-button">
+
+            <a href="#" class="m-0 p-0" data-bs-toggle="modal" data-bs-target="#myModal">
+
+                <svg width="42px" height="42px" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                    <circle cx="21" cy="21" r="20.5" fill="white" fill-opacity="0.8" stroke="#E9E9E9" />
+
+                    <path
+
+                        d="M29.4844 15.5537C29.4938 15.617 29.5 15.6822 29.5 15.75V26.25C29.5 26.5928 29.3808 26.8762 29.123 27.127C28.8646 27.3782 28.5659 27.5 28.2002 27.5H13.7998C13.4341 27.5 13.1354 27.3782 12.877 27.127C12.6192 26.8762 12.5 26.5928 12.5 26.25V15.75C12.5 15.6823 12.5052 15.617 12.5146 15.5537L13.2998 16.0312V26.75H28.7002V16.6113L27.9404 17.0723L21 21.2891L14.2998 17.2178V16.6387L20.7402 20.5527L21 20.71L21.2598 20.5527L28.46 16.1777L29.4844 15.5537ZM13.7998 14.5H28.2002C28.5659 14.5 28.8646 14.6218 29.123 14.873C29.2438 14.9905 29.3336 15.1154 29.3955 15.25H12.6045C12.6664 15.1154 12.7562 14.9905 12.877 14.873C13.1354 14.6218 13.4341 14.5 13.7998 14.5Z"
+
+                        fill="#686868" stroke="#686868" />
+
+                </svg>
+
+            </a>
+
+        </div>
+
+                    <div class="row footer-option-button">
+
+                <a href="https://itunes.apple.com/app/id1279402053?mt=8" target="_blank" class="m-0 p-0">
+
+                    <svg width="42px" height="42px" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                        <circle cx="21" cy="21" r="20.5" fill="white" fill-opacity="0.8" stroke="#EEEEEE" />
+
+                        <path
+
+                            d="M21.4654 13.5769C21.6156 13.3194 21.858 13.1293 22.1459 13.0527L22.1539 13.0504C22.2472 13.0183 22.3542 13 22.4668 13C22.6682 13 22.8548 13.0607 23.0119 13.1637L23.0085 13.1614C23.2577 13.3205 23.4432 13.5609 23.5296 13.8448L23.5319 13.8539C23.5604 13.9432 23.5763 14.0474 23.5763 14.1538C23.5763 14.3736 23.508 14.5762 23.392 14.7433L23.3942 14.7399L18.6035 23.1039H22.0719H22.1049C22.6364 23.1039 23.095 23.4175 23.3078 23.8719L23.3112 23.88C23.4454 24.0997 23.524 24.3664 23.524 24.6515C23.524 24.917 23.4545 25.1665 23.3339 25.3829L23.3373 25.3749H13.1562C13.147 25.3749 13.1368 25.3749 13.1254 25.3749C12.8148 25.3749 12.5337 25.2478 12.33 25.0418C12.1263 24.8415 12 24.5633 12 24.2543C12 24.2485 12 24.2428 12 24.2382V24.2394C12 24.2348 12 24.2291 12 24.2234C12 23.9143 12.1263 23.6361 12.33 23.4358C12.5326 23.2298 12.8148 23.1027 13.1254 23.1027H13.1573H16.0192L19.6527 16.7339L18.5477 14.7433C18.4339 14.5796 18.3657 14.3759 18.3657 14.1572C18.3657 14.0496 18.3816 13.9466 18.4123 13.8493L18.41 13.8562C18.4988 13.5632 18.6843 13.3228 18.9289 13.1671L18.9335 13.1637C19.086 13.0618 19.2737 13.0023 19.4752 13.0023C19.5867 13.0023 19.6948 13.0206 19.7949 13.0549L19.7881 13.0527C20.084 13.1316 20.3263 13.3216 20.4731 13.5735L20.4765 13.5792L20.9716 14.4652L21.4654 13.5769ZM15.5743 28.4197C15.4025 28.6669 15.1555 28.8523 14.8688 28.9439L14.8597 28.9462C14.7675 28.9771 14.6605 28.9954 14.5501 28.9954C14.3487 28.9954 14.161 28.9359 14.0028 28.8329L14.0062 28.8352C13.7479 28.6864 13.5578 28.4414 13.4839 28.1507L13.4827 28.1427C13.46 28.0534 13.4463 27.9503 13.4463 27.8439C13.4463 27.6287 13.5009 27.4261 13.5954 27.2498L13.592 27.2567L14.4181 25.8717C14.6104 25.8018 14.8335 25.7606 15.0656 25.7606C15.6983 25.7606 16.2605 26.0628 16.6166 26.5321L16.6201 26.5367L15.5743 28.4197ZM28.8438 23.1039H28.8746C29.1852 23.1039 29.4663 23.2309 29.67 23.437C29.8737 23.6373 30 23.9154 30 24.2245V24.2405V24.2554C30 24.5645 29.8737 24.8426 29.67 25.0429C29.4674 25.249 29.1852 25.376 28.8746 25.376C28.8643 25.376 28.853 25.376 28.8427 25.376H27.2473L28.3488 27.259C28.4342 27.4158 28.4843 27.6024 28.4843 27.8015C28.4843 27.924 28.4649 28.0431 28.4296 28.1541L28.4319 28.1461C28.3432 28.4391 28.1577 28.6795 27.913 28.8352L27.9085 28.8386C27.756 28.9393 27.5682 29 27.3679 29C27.2564 29 27.1494 28.9817 27.0493 28.9473L27.0561 28.9496C26.7603 28.8707 26.5179 28.6806 26.3711 28.4288L26.3677 28.4231L22.2381 21.1683C21.9274 20.6772 21.7431 20.0786 21.7431 19.4375C21.7431 19.2269 21.7624 19.022 21.8011 18.8217L21.7977 18.8423C21.9013 18.2437 22.1983 17.7274 22.6204 17.3497L22.6227 17.3474L25.9262 23.1073L28.8438 23.1039Z"
+
+                            fill="#686868" />
+
+                    </svg>
+
+                </a>
+
+            </div>
+
+                            <div class="row footer-option-button">
+
+                <a href="https://play.google.com/store/apps/details?id=ro.peco.online" target="_blank" class="m-0 p-0">
+
+                    <svg width="42px" height="42px" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                        <circle cx="21" cy="21" r="20.5" fill="white" fill-opacity="0.8" stroke="#EEEEEE" />
+
+                        <path
+
+                            d="M15.0014 29.5789V12.4356C14.995 12.3599 15.0103 12.2839 15.0454 12.2165C15.0805 12.1491 15.1341 12.093 15.1998 12.0547C15.2656 12.0165 15.3409 11.9976 15.417 12.0003C15.4931 12.0029 15.5668 12.0271 15.6297 12.0699L30.6086 20.6054C30.6778 20.6378 30.7363 20.6893 30.7773 20.7537C30.8182 20.8181 30.84 20.8928 30.84 20.9691C30.84 21.0454 30.8182 21.1201 30.7773 21.1845C30.7363 21.2489 30.6778 21.3003 30.6086 21.3328L15.6338 29.9446C15.5695 29.9812 15.4968 30.0003 15.4228 30C15.3488 29.9997 15.2762 29.9801 15.2122 29.9431C15.1483 29.9061 15.0951 29.853 15.0581 29.7891C15.0211 29.7252 15.0016 29.6527 15.0014 29.5789Z"
+
+                            fill="white" fill-opacity="0.8" stroke="#686868" stroke-width="1.7" />
+
+                        <path d="M15 12.7202L26.52 23.5202" stroke="#686868" stroke-width="1.7" />
+
+                        <path d="M15 30L26.52 18.48" stroke="#686868" stroke-width="1.7" />
+
+                    </svg>
+
+                </a>
+
+            </div>
+
+            </div>
+
+</div>
+
+
+
+<div id="myModal" class="modal fade text-left" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h4 class="modal-title fs-5" id="exampleModalLabel">
+
+                    Contact
+
+                </h4>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form method="post" id="reused_form">
+
+                    <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+
+                        <label for="phone_secondary">Nu completa acest camp</label>
+
+                        <input type="text" name="phone_secondary" id="phone_secondary" tabindex="-1" maxlength="50"
+
+                            autocomplete="off">
+
+                    </div>
+
+                    <div class="form-group mb-1">
+
+                        <label for="name"> Nume:</label>
+
+                        <input type="text" class="form-control" id="name" name="name" required maxlength="50">
+
+                    </div>
+
+                    <div class="form-group mb-1">
+
+                        <label for="email"> Email:</label>
+
+                        <input type="email" class="form-control" id="email" name="email" required maxlength="50">
+
+                    </div>
+
+                    <div class="form-group mb-1">
+
+                        <label for="name"> Mesaj:</label>
+
+                        <textarea class="form-control" name="message" id="message" maxlength="1000" rows="4"
+
+                            required></textarea>
+
+                    </div>
+
+                    <input type="hidden" name="form_timestamp" value="1797375006">
+
+                    <div class="d-grid gap-2">
+
+                        <button type="submit" class="btn btn-primary btn-block" name="submit" id="btnContactUs">Trimite
+
+                            mesajul</button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+                    </div>
+
+    </div>
+
+</div>
+    
+
+<div class="navigation fixed-bottom p-1 bg-white rounded-4 shadow-lg d-flex justify-content-between">
+
+    <div class="text-center navigation-item position-relative">
+
+        <a class="link-dark link-underline link-underline-opacity-0 stretched-link" href="/index.php">
+
+            <svg class="text-primary" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+
+                fill="currentColor">
+
+                <path
+
+                    d="M160-120v-640q0-33 23.5-56.5T240-840h240q33 0 56.5 23.5T560-760v280h40q33 0 56.5 23.5T680-400v180q0 17 11.5 28.5T720-180q17 0 28.5-11.5T760-220v-288q-9 5-19 6.5t-21 1.5q-42 0-71-29t-29-71q0-32 17.5-57.5T684-694l-84-84 42-42 148 144q15 15 22.5 35t7.5 41v380q0 42-29 71t-71 29q-42 0-71-29t-29-71v-200h-60v300H160Zm80-440h240v-200H240v200Zm480 0q17 0 28.5-11.5T760-600q0-17-11.5-28.5T720-640q-17 0-28.5 11.5T680-600q0 17 11.5 28.5T720-560ZM240-200h240v-280H240v280Zm240 0H240h240Z" />
+
+            </svg>
+
+            <p class="m-0 small text-primary">Benzinarii</p>
+
+        </a>
+
+    </div>
+
+    <div class="text-center navigation-item position-relative">
+
+        <a class="link-dark link-underline link-underline-opacity-0 stretched-link" href="/minime.php">
+
+            <svg class="" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+
+                fill="currentColor">
+
+                <path
+
+                    d="M260-361v-40H160v-80h200v-80H200q-17 0-28.5-11.5T160-601v-160q0-17 11.5-28.5T200-801h60v-40h80v40h100v80H240v80h160q17 0 28.5 11.5T440-601v160q0 17-11.5 28.5T400-401h-60v40h-80Zm298 240L388-291l56-56 114 114 226-226 56 56-282 282Z" />
+
+            </svg>
+
+            <p class="m-0 small ">Minime</p>
+
+        </a>
+
+    </div>
+
+    <div class="text-center navigation-item position-relative">
+
+        <a class="link-dark link-underline link-underline-opacity-0 stretched-link" href="/istoric.php">
+
+            <svg class="" width="24px" height="24px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+
+                <path
+
+                    d="M2.67875 20L1.625 18.9462L8.477 12.0443L12.477 16.0443L18.0905 10.5H15.125V9H20.625V14.5H19.125V11.554L12.477 18.202L8.477 14.202L2.67875 20Z" />
+
+            </svg>
+
+            <p class="m-0 small ">Statistici</p>
+
+        </a>
+
+    </div>
+
+    <div class="text-center navigation-item position-relative">
+
+        <a class="link-dark link-underline link-underline-opacity-0 stretched-link" href="/calculator.php">
+
+            <svg class="" width="24px" height="24px" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+
+                <path
+
+                    d="M320-240h60v-80h80v-60h-80v-80h-60v80h-80v60h80v80Zm200-30h200v-60H520v60Zm0-100h200v-60H520v60Zm44-152 56-56 56 56 42-42-56-58 56-56-42-42-56 56-56-56-42 42 56 56-56 58 42 42Zm-314-70h200v-60H250v60Zm-50 472q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z" />
+
+            </svg>
+
+            <p class="m-0 small ">Calculator</p>
+
+        </a>
+
+    </div>
+
+    <div class="text-center navigation-item position-relative">
+
+        <a class="link-dark link-underline link-underline-opacity-0 stretched-link" href="/promotii.php">
+
+            <svg class="" width="24px" height="24px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+
+                <path
+
+                    d="M6.11525 18.5V19.75C6.11525 19.9625 6.04342 20.1406 5.89975 20.2843C5.75592 20.4281 5.57775 20.5 5.36525 20.5H4.75C4.5375 20.5 4.35942 20.4281 4.21575 20.2843C4.07192 20.1406 4 19.9625 4 19.75V12.077L6.04225 6.25C6.11675 6.0205 6.25333 5.83817 6.452 5.703C6.65067 5.56767 6.87183 5.5 7.1155 5.5H17.923C18.157 5.5 18.3695 5.56875 18.5605 5.70625C18.7513 5.84375 18.8837 6.025 18.9578 6.25L21 12.077V19.75C21 19.9625 20.9281 20.1406 20.7843 20.2843C20.6406 20.4281 20.4625 20.5 20.25 20.5H19.6348C19.4223 20.5 19.2441 20.4281 19.1003 20.2843C18.9566 20.1406 18.8848 19.9625 18.8848 19.75V18.5H6.11525ZM6.10775 10.577H18.8923L17.6307 7H7.36925L6.10775 10.577ZM7.96375 15.8463C8.32758 15.8463 8.63617 15.7188 8.8895 15.464C9.14267 15.2093 9.26925 14.9001 9.26925 14.5363C9.26925 14.1724 9.14192 13.8638 8.88725 13.6105C8.63242 13.3573 8.32308 13.2308 7.95925 13.2308C7.59542 13.2308 7.28692 13.3581 7.03375 13.6128C6.78042 13.8676 6.65375 14.1769 6.65375 14.5408C6.65375 14.9046 6.78117 15.2131 7.036 15.4663C7.29067 15.7196 7.59992 15.8463 7.96375 15.8463ZM17.0408 15.8463C17.4046 15.8463 17.7131 15.7188 17.9663 15.464C18.2196 15.2093 18.3462 14.9001 18.3462 14.5363C18.3462 14.1724 18.2188 13.8638 17.964 13.6105C17.7093 13.3573 17.4001 13.2308 17.0363 13.2308C16.6724 13.2308 16.3638 13.3581 16.1105 13.6128C15.8573 13.8676 15.7308 14.1769 15.7308 14.5408C15.7308 14.9046 15.8581 15.2131 16.1128 15.4663C16.3676 15.7196 16.6769 15.8463 17.0408 15.8463ZM5.5 17H19.5V12.077H5.5V17Z" />
+
+            </svg>
+
+            <p class="m-0 small ">Utile</p>
+
+        </a>
+
+    </div>
+
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
+    </script>
+    <script src="js/jquery.funnyText.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+    const tooltipEl = document.getElementById('tooltip')
+    const tooltip = new bootstrap.Tooltip(tooltipEl)
+    </script>
+    		<!-- Google tag (gtag.js) -->
+
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-767Z3Z98TZ"></script>
+
+		<script>
+
+		  window.dataLayer = window.dataLayer || [];
+
+		  function gtag(){dataLayer.push(arguments);}
+
+		  gtag('js', new Date());
+
+
+
+		  gtag('config', 'G-767Z3Z98TZ');
+
+		</script></body>
+
+</html>

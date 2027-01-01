@@ -12,10 +12,12 @@ interface GoogleAccountsId {
   renderButton(parent: HTMLElement, options: Record<string, unknown>): void
 }
 
-declare global {
-  interface Window {
-    google?: { accounts: { id: GoogleAccountsId } }
-  }
+/**
+ * `window.google` are deja tipul din Maps JavaScript API (`@types/google.maps`); Google Identity Services
+ * adaugă `google.accounts`, citit aici separat.
+ */
+function googleAccountsId(): GoogleAccountsId | undefined {
+  return (window as unknown as { google?: { accounts?: { id?: GoogleAccountsId } } }).google?.accounts?.id
 }
 
 const SCRIPT_URL = 'https://accounts.google.com/gsi/client'
@@ -24,7 +26,7 @@ let scriptLoading: Promise<void> | null = null
 
 /** Încarcă scriptul Google o singură dată pe pagină. */
 function loadGoogleIdentity(): Promise<void> {
-  if (window.google?.accounts?.id) {
+  if (googleAccountsId()) {
     return Promise.resolve()
   }
   scriptLoading ??= new Promise<void>((resolve, reject) => {
@@ -61,14 +63,14 @@ export function GoogleButton({ onCredential }: { onCredential: (credential: stri
 
     loadGoogleIdentity()
       .then(() => {
-        const google = window.google
+        const accountsId = googleAccountsId()
         const parent = container.current
-        if (cancelled || !google || !parent) return
-        google.accounts.id.initialize({
+        if (cancelled || !accountsId || !parent) return
+        accountsId.initialize({
           client_id: clientId,
           callback: (response) => callback.current(response.credential),
         })
-        google.accounts.id.renderButton(parent, {
+        accountsId.renderButton(parent, {
           type: 'standard',
           theme: 'outline',
           size: 'large',

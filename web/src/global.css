@@ -1,0 +1,5 @@
+/* Fundalul și cifrele aliniate în toată aplicația (stilul Itinerar). */
+body {
+  background: #f6f8f6;
+  font-feature-settings: 'tnum' 1;
+}

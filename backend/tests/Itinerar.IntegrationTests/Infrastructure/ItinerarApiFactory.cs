@@ -1,3 +1,4 @@
+using Itinerar.Application.Abstractions.Planning;
 using Itinerar.Infrastructure.Auth.Google;
 using Itinerar.Infrastructure.Email;
 using Itinerar.Tests.Shared;
@@ -27,6 +28,9 @@ public sealed class ItinerarApiFactory : WebApplicationFactory<Program>, IAsyncL
     /// <summary>ID token-uri Google semnate cu cheia de test pe care API-ul o acceptă în locul cheilor Google.</summary>
     public GoogleTestTokens GoogleTokens { get; } = new();
 
+    /// <summary>Traseele „calculate” în teste, în locul Google Routes.</summary>
+    public FakeRouteProvider Routes { get; } = new();
+
     public Task InitializeAsync() => _postgres.StartAsync();
 
     async Task IAsyncLifetime.DisposeAsync()
@@ -43,6 +47,8 @@ public sealed class ItinerarApiFactory : WebApplicationFactory<Program>, IAsyncL
         {
             services.Replace(ServiceDescriptor.Singleton<IEmailTransport>(Emails));
             services.Replace(ServiceDescriptor.Singleton<IGoogleSigningKeyProvider>(new TestGoogleSigningKeys(GoogleTokens)));
+            services.RemoveAll<IRouteProvider>();
+            services.AddSingleton<IRouteProvider>(Routes);
         });
     }
 }
@@ -60,6 +66,9 @@ public static class TestSettings
         builder.UseSetting("Smtp:Port", "1025");
         builder.UseSetting("Smtp:FromAddress", "no-reply@itinerar.test");
         builder.UseSetting("Google:ClientIds:0", GoogleTestTokens.ClientId);
+
+        // Toate testele trimit de pe aceeași „adresă”; limita reală are testul ei, cu o fabrică separată.
+        builder.UseSetting("RateLimiting:TripEstimate:PermitLimit", "10000");
     }
 }
 

@@ -3,11 +3,19 @@ import { describe, expect, it } from 'vitest'
 import { renderApp } from './test/render'
 
 describe('aplicația', () => {
-  it('se randează și duce persoana neautentificată la autentificare', async () => {
+  it('pagina de start: planificarea, fără autentificare, cu link spre autentificare', async () => {
     const { location } = renderApp('/')
 
+    expect(await screen.findByRole('heading', { name: 'Planifică un drum' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'Autentificare' })).toHaveAttribute('href', '/autentificare')
+    expect(location()).toBe('/')
+  })
+
+  it('pagina contului cere autentificare', async () => {
+    const { location } = renderApp('/cont')
+
     expect(await screen.findByRole('heading', { name: 'Autentificare' })).toBeInTheDocument()
-    expect(location()).toBe('/autentificare')
+    expect(location()).toBe('/autentificare?inapoi=%2Fcont')
   })
 
   it.each([
