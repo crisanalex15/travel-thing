@@ -6,21 +6,21 @@ import { me, server, sessionBody } from '../test/server'
 import { loginPath, safeReturnPath } from './returnPath'
 
 describe('RequireAuth', () => {
-  it('pagină protejată fără autentificare: autentificare, apoi înapoi la pagina de start', async () => {
+  it('pagină protejată fără autentificare: autentificare, apoi înapoi la /cont', async () => {
     server.use(
       http.post('/auth/login', () => HttpResponse.json(sessionBody())),
       http.get('/auth/me', () => HttpResponse.json(me)),
     )
-    const { user, location } = renderApp('/')
+    const { user, location } = renderApp('/cont')
 
     await screen.findByRole('heading', { name: 'Autentificare' })
-    expect(location()).toBe('/autentificare')
+    expect(location()).toBe('/autentificare?inapoi=%2Fcont')
     await user.type(screen.getByLabelText(/^Email/), me.email)
     await user.type(screen.getByLabelText(/^Parolă/), 'parola-buna-123')
     await user.click(screen.getByRole('button', { name: 'Autentifică-te' }))
 
     expect(await screen.findByRole('heading', { name: `Bună, ${me.displayName}!` })).toBeInTheDocument()
-    expect(location()).toBe('/')
+    expect(location()).toBe('/cont')
   })
 
   it('persoana autentificată care deschide /autentificare ajunge pe /', async () => {
@@ -30,7 +30,7 @@ describe('RequireAuth', () => {
     )
     const { location } = renderApp('/autentificare')
 
-    await screen.findByRole('heading', { name: `Bună, ${me.displayName}!` })
+    await screen.findByRole('link', { name: 'Contul meu' })
     expect(location()).toBe('/')
   })
 
@@ -41,7 +41,7 @@ describe('RequireAuth', () => {
     )
     const { location } = renderApp('/autentificare?inapoi=//evil.example')
 
-    await screen.findByRole('heading', { name: `Bună, ${me.displayName}!` })
+    await screen.findByRole('link', { name: 'Contul meu' })
     expect(location()).toBe('/')
   })
 })

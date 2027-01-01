@@ -12,18 +12,18 @@ describe('AuthProvider', () => {
       http.get('/auth/me', () => HttpResponse.json(me)),
     )
 
-    const { location } = renderApp('/')
+    const { location } = renderApp('/cont')
 
     expect(await screen.findByRole('heading', { name: `Bună, ${me.displayName}!` })).toBeInTheDocument()
     expect(getStatus()).toBe('authenticated')
-    expect(location()).toBe('/')
+    expect(location()).toBe('/cont')
   })
 
   it('pornire fără cookie: persoana e neautentificată', async () => {
-    const { location } = renderApp('/')
+    const { location } = renderApp('/cont')
 
     expect(await screen.findByRole('heading', { name: 'Autentificare' })).toBeInTheDocument()
     expect(getStatus()).toBe('anonymous')
-    expect(location()).toBe('/autentificare')
+    expect(location()).toBe('/autentificare?inapoi=%2Fcont')
   })
 })

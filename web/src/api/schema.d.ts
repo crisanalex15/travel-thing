@@ -606,10 +606,138 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/fuel-prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Prețul pe țară pentru fiecare tip de carburant, public, fără autentificare. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["FuelPriceResponse"][];
+                        "application/json": components["schemas"]["FuelPriceResponse"][];
+                        "text/json": components["schemas"]["FuelPriceResponse"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trip-plans/estimate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Traseul prin toate punctele, în ordine, și costul estimat: carburant, rovinietă, total și pe persoană. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TripEstimateRequestDto"];
+                    "text/json": components["schemas"]["TripEstimateRequestDto"];
+                    "application/*+json": components["schemas"]["TripEstimateRequestDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["TripEstimateResponse"];
+                        "application/json": components["schemas"]["TripEstimateResponse"];
+                        "text/json": components["schemas"]["TripEstimateResponse"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ValidationProblemDetails"];
+                        "application/json": components["schemas"]["ValidationProblemDetails"];
+                        "text/json": components["schemas"]["ValidationProblemDetails"];
+                    };
+                };
+                /** @description Unprocessable Entity */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Too Many Requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Service Unavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @enum {unknown} */
+        CarType: "small" | "compact" | "suv" | null;
         /** @enum {unknown} */
         ClientKind: "web" | "mobile" | null;
         ConfirmEmailRequest: {
@@ -620,6 +748,58 @@ export interface components {
         EmailRequest: {
             email: string;
         };
+        /**
+         * @description Norma de poluare: de la 1 octombrie 2026 (Ordinul MTI 888/2026), prețul rovinietei depinde de ea.
+         * @enum {unknown}
+         */
+        EmissionClass: "euroVI" | "electric" | "euroIVtoV" | "euroUpToIII";
+        FuelCostResponse: {
+            /** Format: double */
+            consumption: number;
+            consumptionIsEstimate: boolean;
+            /** Format: double */
+            liters: number;
+            /** Format: double */
+            pricePerLiter: null | number;
+            priceSource: null | components["schemas"]["FuelPriceKind"];
+            /** Format: date */
+            priceUpdatedAt: null | string;
+            /** Format: double */
+            cost: null | number;
+            /** Format: double */
+            costMin: null | number;
+            /** Format: double */
+            costMax: null | number;
+            missingPrice: boolean;
+        };
+        /** @enum {unknown} */
+        FuelPriceKind: "average" | "manual" | null;
+        /**
+         * @description Prețul pe țară al unui carburant, în lei pe litru. Prețurile sunt null când tipul nu are date;
+         *     intervalul e null când nu există prețuri județene.
+         */
+        FuelPriceResponse: {
+            fuelType: components["schemas"]["FuelType"];
+            /** Format: double */
+            averagePrice: null | number;
+            /** Format: double */
+            minPrice: null | number;
+            /** Format: double */
+            maxPrice: null | number;
+            /** Format: int32 */
+            countyCount: number;
+            /** Format: date */
+            updatedAt: null | string;
+            source: null | components["schemas"]["FuelPriceSource"];
+            isStale: boolean;
+        };
+        /** @enum {unknown} */
+        FuelPriceSource: "statistics" | "counties" | null;
+        /**
+         * @description Tipurile de carburant pentru care Itinerar estimează costul.
+         * @enum {unknown}
+         */
+        FuelType: "benzina" | "motorina" | "gpl" | "benzinaPremium" | "motorinaPremium";
         /** @description Login cu Google: ID token-ul primit de aplicație de la Google (Google Identity Services pe web). */
         GoogleLoginRequest: {
             idToken: string;
@@ -640,7 +820,7 @@ export interface components {
             type?: null | string;
             title?: null | string;
             /** Format: int32 */
-            status?: null | number | string;
+            status?: null | number;
             detail?: null | string;
             instance?: null | string;
         };
@@ -659,6 +839,24 @@ export interface components {
             token: string;
             newPassword: string;
         };
+        RouteLegResponse: {
+            /** Format: double */
+            distanceKm: number;
+            /** Format: int32 */
+            durationMinutes: number;
+            polyline: string;
+        };
+        /** @description DistanceMeters e distanța exactă, ca un client să poată reface costul la fel ca serverul. */
+        RouteResponse: {
+            /** Format: double */
+            distanceKm: number;
+            /** Format: int32 */
+            distanceMeters: number;
+            /** Format: int32 */
+            durationMinutes: number;
+            polyline: string;
+            legs: components["schemas"]["RouteLegResponse"][];
+        };
         /**
          * @description Răspunsul la login și refresh. string? SessionResponse.RefreshToken apare doar pentru clientul mobil;
          *     pe web e trimis doar în cookie-ul httpOnly.
@@ -671,16 +869,73 @@ export interface components {
             /** Format: date-time */
             refreshTokenExpiresAt: string;
         };
+        /** @description Planul de calculat (design, decizia 6). Nu se salvează. */
+        TripEstimateRequestDto: {
+            start: null | components["schemas"]["TripPointRequest"];
+            /** @description Opririle, în ordine; cel mult 10. */
+            stops?: components["schemas"]["TripPointRequest"][];
+            end: null | components["schemas"]["TripPointRequest"];
+            fuelType: null | components["schemas"]["FuelType"];
+            /**
+             * Format: double
+             * @description Consumul mediu în L/100 km; lipsește când persoana nu-l știe.
+             */
+            consumption?: null | number;
+            carType?: null | components["schemas"]["CarType"];
+            /**
+             * Format: double
+             * @description Prețul introdus de persoană, în lei pe litru; altfel se folosește prețul mediu.
+             */
+            fuelPrice?: null | number;
+            /** Format: int32 */
+            people: null | number;
+            /** Format: date */
+            departureDate: null | string;
+            /** Format: date */
+            returnDate: null | string;
+            hasValidVignette?: boolean;
+            /** @description Norma de poluare, pentru prețul rovinietei; implicit Euro VI. */
+            emissionClass?: components["schemas"]["EmissionClass"];
+        };
+        /** @description Total și PerPerson sunt null când lipsește prețul carburantului. */
+        TripEstimateResponse: {
+            route: components["schemas"]["RouteResponse"];
+            fuel: components["schemas"]["FuelCostResponse"];
+            vignette: components["schemas"]["VignetteCostResponse"];
+            /** Format: double */
+            total: null | number;
+            /** Format: double */
+            perPerson: null | number;
+        };
+        TripPointRequest: {
+            name: string;
+            /** Format: double */
+            lat: null | number;
+            /** Format: double */
+            lng: null | number;
+            /** @description Opțional: locul Google ales din căutare. */
+            placeId?: null | string;
+        };
         ValidationProblemDetails: {
             type?: null | string;
             title?: null | string;
             /** Format: int32 */
-            status?: null | number | string;
+            status?: null | number;
             detail?: null | string;
             instance?: null | string;
             errors?: {
                 [key: string]: string[];
             };
+        };
+        /** @description Variant e null când persoana are rovinietă valabilă. */
+        VignetteCostResponse: {
+            /** Format: int32 */
+            days: number;
+            variant: null | string;
+            /** Format: double */
+            cost: number;
+            /** Format: date */
+            pricesCheckedOn: string;
         };
     };
     responses: never;

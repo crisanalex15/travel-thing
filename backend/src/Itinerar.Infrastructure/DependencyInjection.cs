@@ -1,10 +1,14 @@
 using Itinerar.Application.Abstractions.Accounts;
 using Itinerar.Application.Abstractions.Email;
+using Itinerar.Application.Abstractions.FuelPrices;
 using Itinerar.Application.Abstractions.Google;
+using Itinerar.Application.Abstractions.Planning;
 using Itinerar.Application.Abstractions.Sessions;
 using Itinerar.Infrastructure.Auth;
 using Itinerar.Infrastructure.Auth.Google;
 using Itinerar.Infrastructure.Email;
+using Itinerar.Infrastructure.FuelPrices;
+using Itinerar.Infrastructure.Routing;
 using Itinerar.Infrastructure.Identity;
 using Itinerar.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -50,6 +54,7 @@ public static class DependencyInjection
         services.AddItinerarIdentity();
         services.AddScoped<IAccountStore, IdentityAccountStore>();
         services.AddScoped<IRefreshTokenStore, EfRefreshTokenStore>();
+        services.AddScoped<IFuelPriceStore, EfFuelPriceStore>();
         services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
         services.AddJwtAuthentication();
 
@@ -64,6 +69,31 @@ public static class DependencyInjection
         services.AddSingleton<IEmailSender, QueuedEmailSender>();
         services.AddSingleton<IEmailTransport, MailKitEmailTransport>();
         services.AddHostedService<EmailDispatcher>();
+
+        services.AddOptions<GoogleMapsOptions>().BindConfiguration(GoogleMapsOptions.SectionName);
+        services.AddHttpClient<IRouteProvider, GoogleRoutesProvider>(http => http.Timeout = TimeSpan.FromSeconds(20));
+
+        services.AddOptions<FuelPriceOptions>()
+            .BindConfiguration(FuelPriceOptions.SectionName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+        services.AddHttpClient<IFuelPriceSource, PecoOnlineClient>(http =>
+            {
+                http.BaseAddress = PecoOnlineClient.BaseAddress;
+                http.Timeout = TimeSpan.FromSeconds(30);
+                http.DefaultRequestHeaders.UserAgent.ParseAdd(PecoOnlineClient.UserAgent);
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+            {
+                UseCookies = true,
+                AutomaticDecompression = System.Net.DecompressionMethods.All,
+            });
+
+        // Ca la migrări: setarea decide dacă job-ul există, ca testele să nu trimită cereri la peco-online.
+        if (configuration.GetValue<bool>($"{FuelPriceOptions.SectionName}:{nameof(FuelPriceOptions.Enabled)}"))
+        {
+            services.AddHostedService<FuelPriceWorker>();
+        }
 
         services.AddHealthChecks()
             .AddCheck<PostgresHealthCheck>("postgres");

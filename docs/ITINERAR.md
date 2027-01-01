@@ -79,7 +79,7 @@ Codul vechi se află acum în `legacy/` (`legacy/backend`, `legacy/web`) și e m
 | 10 | Zile de condus | Setare „cât vrei să conduci pe zi” (implicit ~4–5 h). Călătoria se poate împărți în **oricâte zile**, cu cazare între ele |
 | 11 | Recomandări | Pe baza **suprapunerii traseelor** (vezi secțiunea 5.1), inclusiv trasee parțiale, afișate cu procent |
 | 12 | Date demo | Generator de **utilizatori și călătorii demo** pe trasee reale, pentru recomandări și susținere |
-| 13 | Rovinietă | Intră în bugetul estimat. Formularul întreabă „Ai rovinietă valabilă pe toată durata călătoriei?”: da înseamnă cost 0, nu înseamnă cea mai ieftină variantă care acoperă zilele călătoriei. Prețurile stau într-un tabel actualizat de mână (sursa: erovinieta.ro). Costul se împarte la persoane, ca și carburantul. Fără taxe de pod deocamdată (decizie din 11 decembrie 2026) |
+| 13 | Rovinietă | Intră în bugetul estimat. Formularul întreabă „Ai rovinietă valabilă pe toată durata călătoriei?”: da înseamnă cost 0, nu înseamnă cea mai ieftină variantă care acoperă zilele călătoriei. Prețurile stau într-un tabel actualizat de mână (sursa: erovinieta.ro). Costul se împarte la persoane, ca și carburantul. Fără taxe de pod deocamdată (decizie din 11 decembrie 2026). **Amânată spre final** (16 decembrie 2026): scoasă din pagina de planificare; calculul de pe server (tabelul de prețuri, alegerea variantei, testele) rămâne și se reactivează în pagină abia când site-ul e aproape gata (~90%), împreună cu rovinieta din „vehiculele mele”; până atunci nu se mai discută |
 | 14 | Fără cont | Oricine poate planifica un traseu și vedea costul fără cont; planul ține doar în browser. Salvarea, istoricul și restul cer cont, iar la „Salvează” planul trece în contul nou. Calculul e un endpoint care nu salvează nimic, cu limită de cereri pe IP, pentru că apelurile Google se plătesc. **Deocamdată doar organizatorul modifică o călătorie**: invitații, membrii și partea de grup se discută mai târziu, după ce vedem cât am construit (decizie din 11 decembrie 2026) |
 
 Rămân în afara Google:
@@ -219,17 +219,17 @@ Aceasta e principala **contribuție algoritmică proprie** a lucrării.
 ## 6. Funcționalități planificate
 
 ### Web: planificare
-- [ ] Cont: înregistrare, login, profil, vehiculele mele (consum + tip carburant)
-- [ ] Planificare călătorie: punct de plecare, opriri în ordine, punct de sosire (implicit = plecarea), vehicul, număr de persoane
-- [ ] Hartă Google cu traseul
+- [ ] Cont: înregistrare, login, profil, vehiculele mele (consum, tip carburant, rovinietă valabilă până la). Planificarea ia mașina din profil și nu mai întreabă de rovinietă dacă aceasta acoperă perioada; dacă expiră în timpul călătoriei, avertizează și include costul uneia noi. Mai târziu, notificare pe telefon înainte de expirare (decizie din 16 decembrie 2026)
+- [x] Planificare călătorie: punct de plecare, opriri în ordine, punct de sosire (implicit = plecarea), vehicul, număr de persoane (vehiculul se descrie în formular; din profil, după change-ul „Mașinile mele”)
+- [x] Hartă Google cu traseul
 - [ ] Recomandări „Alții au mers pe aici” (suprapunere trasee, secțiunea 5.1)
 - [ ] Împărțire pe zile după „cât vrei să conduci pe zi”, cu cazări la punctele de înnoptare
 - [ ] Cele mai ieftine benzinării de pe traseu (informativ, nu plan de alimentare)
-- [ ] Cost carburant: distanța totală × consum mediu × prețul mediu de azi; „Nu știu” → consum orientativ după tipul mașinii
+- [x] Cost carburant: distanța totală × consum mediu × prețul mediu de azi; „Nu știu” → consum orientativ după tipul mașinii
 - [ ] Zone turistice pe lângă traseu și la destinație
-- [ ] Adăugare / ordonare / ștergere opriri
-- [ ] **Buget estimat**: carburant + rovinietă + cazare + activități, total și pe persoană
-- [ ] Planificare fără cont (doar calcul, plan ținut în browser), cu limită de cereri pe IP
+- [x] Adăugare / ordonare / ștergere opriri
+- [ ] **Buget estimat**: carburant + rovinietă + cazare + activități, total și, dacă se împarte, pe persoană (deocamdată doar carburantul; rovinieta e amânată spre final, vezi decizia 13)
+- [x] Planificare fără cont (doar calcul, plan ținut în browser), cu limită de cereri pe IP
 - [ ] Salvarea călătoriei în cont
 
 ### Web: istoric și cheltuieli
@@ -240,7 +240,7 @@ Aceasta e principala **contribuție algoritmică proprie** a lucrării.
 
 ### Android: însoțitor de călătorie
 - [ ] Login cu același cont, sincronizare călătorii
-- [ ] Modul „Pornește călătoria”: poziția pe harta proprie, distanța până la următoarea oprire
+- [ ] Modul „Pornește călătoria”: poziția pe harta proprie, distanța până la următoarea oprire. Tot aici se notează datele reale ale călătoriei: plecarea la „Pornește”, întoarcerea la încheiere (planificarea de pe web nu mai cere date, decizie din 1 ianuarie 2027)
 - [ ] Buton „Navighează” care deschide Google Maps / Waze cu traseul și opririle
 - [ ] Notificări de apropiere de opriri
 - [ ] Benzinăria cea mai ieftină din apropiere / ce e în jur
@@ -284,7 +284,7 @@ Calendar orientativ (predare la începutul verii 2027):
 | februarie | Călătorii salvate, cheltuieli, membri + împărțirea costurilor |
 | martie | Aplicația Android: login, călătorii, GPS, cheltuieli |
 | aprilie | Recomandări („alții au mers pe aici”), împărțire pe zile, date demo |
-| mai | Teste, finisare; începe scrierea lucrării |
+| mai | Teste, finisare (inclusiv rovinieta în pagină, decizia 13); începe scrierea lucrării |
 | iunie | Lucrarea scrisă, prezentarea |
 
 Dacă rămânem în urmă, cad primele: OCR pe bonuri, funcționarea offline, ordinea optimă a opririlor.

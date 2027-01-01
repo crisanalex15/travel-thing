@@ -1,0 +1,426 @@
+/*
+ * Stilul Itinerar (spec „Stilul Itinerar”), pornit din Travel-Thing (legacy/web/src/pages/Home.css):
+ * verdele #4caf50 cu nuanțele închise, fundal gri-verzui deschis, carduri albe cu colțuri rotunjite,
+ * costul pe persoană pe verde deschis. Harta e pe tot ecranul, iar panourile stau deasupra ei.
+ */
+
+.page {
+  --ink: #1f2d27;
+  --muted: #5d6b64;
+  --line: #e2e8e3;
+  --green: #4caf50;
+  --green-text: #2e7d32;
+  --green-soft: #e8f5e9;
+  --orange: #ef6c00;
+  --edge: 16px;
+  --panel-width: 384px;
+  --results-width: 360px;
+  --card-shadow: 0 1px 2px rgba(22, 48, 32, 0.06), 0 10px 30px rgba(22, 48, 32, 0.12);
+
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  background: #e9eee9;
+}
+
+/* --- Panoul planului (stânga) --- */
+
+.panel {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  width: var(--panel-width);
+  max-height: calc(100% - 2 * var(--edge));
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  z-index: 2;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1.1rem 1.25rem 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--green-text);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.panelBody {
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c8e6c9 transparent;
+}
+
+.panelFooter {
+  padding: 0.75rem 1.25rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.startQuestion {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.sectionHead .sectionTitle {
+  margin: 0;
+}
+
+.sectionTitle {
+  margin: 0 0 0.6rem;
+  color: var(--green-text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.subTitle {
+  margin: 0 0 0.5rem;
+  color: var(--green-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* --- Traseul: o linie verticală cu marcajele de pe hartă --- */
+
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.routeRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 10px;
+  padding-bottom: 12px;
+}
+
+.routeRow:last-child {
+  padding-bottom: 0;
+}
+
+/*
+ * Linia spre rândul următor: gri, ca să nu pară legată de culorile porțiunilor de pe hartă.
+ * Spre întoarcere e punctată, pentru că acolo drumul se închide înapoi la plecare.
+ */
+.routeRow[data-line]::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 26px;
+  bottom: -6px;
+  width: 2px;
+  background: #c3ccc6;
+}
+
+.routeRow[data-line='intors']::before {
+  background: repeating-linear-gradient(to bottom, #c3ccc6 0 4px, transparent 4px 8px);
+}
+
+.marker {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+  /* Ca pinii de pe hartă: închis la culoare, cu margine albă. */
+  color: white;
+  background: var(--ink);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+/* Întoarcerea e tot plecarea: același marcaj, doar gol pe dinăuntru. */
+.marker[data-marker='return'] {
+  color: var(--ink);
+  background: white;
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.marker[data-marker='add'] {
+  width: 14px;
+  height: 14px;
+  margin: 9px 7px 0;
+  background: white;
+  border: 2px dashed var(--green);
+}
+
+.routeContent {
+  min-width: 0;
+}
+
+.returnText {
+  padding-top: 8px;
+  font-weight: 600;
+}
+
+/* --- Rezumatul detaliilor --- */
+
+.summary {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.summaryLine {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: start;
+}
+
+.summaryIcon {
+  display: flex;
+  padding-top: 1px;
+  color: var(--green-text);
+}
+
+/* --- Bonul cu costul (dreapta) --- */
+
+.results {
+  position: absolute;
+  top: var(--edge);
+  right: var(--edge);
+  width: var(--results-width);
+  max-height: calc(100% - 2 * var(--edge));
+  overflow-y: auto;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  z-index: 2;
+  scrollbar-width: thin;
+  scrollbar-color: #c8e6c9 transparent;
+  animation: reveal 220ms ease-out;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.tripFacts {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.bigFact {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.legs {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+
+.leg {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.legDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legValue {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.receipt {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.receipt dd {
+  margin: 0;
+}
+
+.receiptRow {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.receiptLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.resultLabel {
+  color: var(--green-text);
+  font-weight: 700;
+}
+
+.amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.receiptNote {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.totalRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.8rem 0 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.perPerson {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--green-soft);
+  border: 1px solid #c8e6c9;
+  border-radius: 12px;
+}
+
+.perPersonLabel {
+  color: var(--green-text);
+  font-weight: 700;
+}
+
+.perPersonValue {
+  color: var(--green-text);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.estimate {
+  color: var(--orange);
+  font-size: 0.8rem;
+}
+
+/* --- Comutatorul de pe hartă, la dreapta panoului --- */
+
+.viewToggle {
+  position: absolute;
+  top: var(--edge);
+  left: calc(2 * var(--edge) + var(--panel-width));
+  z-index: 1;
+  border-radius: 999px;
+  box-shadow: var(--card-shadow);
+}
+
+/* --- Ecrane înguste: harta sus, apoi planul și costul, unele sub altele --- */
+
+@media (max-width: 899px) {
+  .page {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--edge);
+    padding-bottom: var(--edge);
+  }
+
+  .mapLayer {
+    position: relative;
+    height: 42vh;
+    min-height: 280px;
+  }
+
+  .panel,
+  .results {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-height: none;
+    margin: 0 var(--edge);
+  }
+
+  .panel {
+    margin-top: calc(-1 * var(--edge) - 24px);
+  }
+
+  .viewToggle {
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results {
+    animation: none;
+  }
+}

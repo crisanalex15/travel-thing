@@ -1,0 +1,35 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5d6b64;
+  white-space: nowrap;
+}
+
+.track {
+  background: #eef2ef;
+  border: 1px solid #dfe6e1;
+}
+
+.option {
+  padding-inline: 14px;
+  font-weight: 600;
+  color: #1f2d27;
+  cursor: pointer;
+}
+
+.option:not([data-active]):hover {
+  color: #2e7d32;
+}
+
+.option[data-active] {
+  color: #ffffff;
+}

@@ -119,15 +119,19 @@ Când serverul respinge o cerere pentru că token-ul de acces a expirat, aplica�
 - **THEN** aplicația tratează persoana ca neautentificată și o duce la pagina de autentificare
 
 ### Requirement: Pagini care cer autentificare
-Paginile care țin de contul persoanei SHALL fi accesibile doar după autentificare. O persoană neautentificată care deschide o astfel de pagină MUST ajunge la pagina de autentificare, iar după autentificare MUST fi dusă înapoi la pagina cerută.
+Paginile care țin de contul persoanei SHALL fi accesibile doar după autentificare. Pagina de start `/` e planificarea și nu cere autentificare, iar datele contului stau pe pagina `/cont`. O persoană neautentificată care deschide o pagină protejată MUST ajunge la pagina de autentificare, iar după autentificare MUST fi dusă înapoi la pagina cerută.
 
 #### Scenario: Pagină protejată fără autentificare
-- **WHEN** o persoană neautentificată deschide pagina de start
-- **THEN** aplicația o duce la autentificare și, după ce se autentifică, înapoi la pagina de start
+- **WHEN** o persoană neautentificată deschide `/cont`
+- **THEN** aplicația o duce la autentificare și, după ce se autentifică, înapoi la `/cont`
+
+#### Scenario: Pagina contului
+- **WHEN** o persoană autentificată deschide `/cont`
+- **THEN** aplicația îi afișează numele și emailul contului, plus deconectarea și deconectarea de pe toate dispozitivele
 
 #### Scenario: Pagina de start
-- **WHEN** o persoană autentificată deschide pagina de start
-- **THEN** aplicația îi afișează numele și emailul contului
+- **WHEN** o persoană neautentificată deschide `/`
+- **THEN** aplicația îi afișează planificarea, fără s-o trimită la autentificare
 
 ### Requirement: Deconectare din aplicația web
 Aplicația web SHALL permite deconectarea de pe dispozitivul curent și deconectarea de pe toate dispozitivele. După oricare dintre ele, aplicația MUST uita token-ul de acces și MUST duce persoana la pagina de autentificare.

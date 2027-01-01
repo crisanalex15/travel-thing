@@ -14,13 +14,21 @@ const itinerar: MantineColorsTuple = [
   '#1b5e20',
 ]
 
+// Overpass: inspirat din fontul indicatoarelor rutiere; are ă, â, î, ș și ț și cifre de lățime egală.
+const font = "'Overpass Variable', system-ui, sans-serif"
+
 export const theme = createTheme({
   primaryColor: 'itinerar',
   // #388e3c: textul alb de pe butoane rămâne lizibil.
   primaryShade: 7,
   colors: { itinerar },
-  fontFamily: 'Roboto, system-ui, sans-serif',
-  headings: { fontFamily: 'Roboto, system-ui, sans-serif', fontWeight: '500' },
+  fontFamily: font,
+  headings: { fontFamily: font, fontWeight: '700' },
   defaultRadius: 'md',
-  black: '#2c3e50',
+  black: '#1f2d27',
+  focusRing: 'auto',
+  shadows: {
+    sm: '0 1px 2px rgba(22, 48, 32, 0.06), 0 2px 6px rgba(22, 48, 32, 0.05)',
+    md: '0 1px 2px rgba(22, 48, 32, 0.06), 0 8px 24px rgba(22, 48, 32, 0.1)',
+  },
 })
